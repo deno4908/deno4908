@@ -1,5 +1,5 @@
 <div align="center">
-  <p><sub>AURORA PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
+  <p><sub>GITHUB PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
   <p><a href="https://github.com/deno4908"><img src="https://avatars.githubusercontent.com/u/154745352?u=74ca739d701c0f695686da040482871d1e420104&amp;v=4" width="112" height="112" alt="GitHub avatar of @deno4908"></a></p>
   <h1>Nguyễn Văn Vinh</h1>
   <p><strong>Frontend &amp; full-stack development</strong> · Vietnam · the public internet</p>
@@ -37,7 +37,7 @@
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
-<h2>The tools behind the signal</h2>
+<h2>Tools in active orbit</h2>
 
 <img src="./assets/profile/stack.svg" width="100%" alt="Technology stack: Jupyter Notebook, Python, TypeScript, JavaScript, CSS, PLpgSQL, HTML, Solidity">
 
@@ -45,7 +45,7 @@
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
-<h2>Built, shipped, shared</h2>
+<h2>A universe of work</h2>
 
 <img src="./assets/profile/projects.svg" width="100%" alt="Project constellation: KEYNEST, GOLIKE_TOOL, Mediafire_TOOL, agl-launcher-updates">
 

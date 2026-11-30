@@ -64,7 +64,7 @@ def readme(data):
     </td>''')
     project_table = "\n".join(projects)
     return f'''<div align="center">
-  <p><sub>AURORA PROFILE · {username.upper()} · BUILDING IN PUBLIC</sub></p>
+  <p><sub>GITHUB PROFILE · {username.upper()} · BUILDING IN PUBLIC</sub></p>
   <p><a href="{github}"><img src="{avatar_url}" width="112" height="112" alt="GitHub avatar of @{username}"></a></p>
   {hero}
   <p><strong>{escape(data['role'])}</strong> · {escape(data['location'])}</p>
@@ -102,7 +102,7 @@ def readme(data):
 
 {separator}
 
-<h2>The tools behind the signal</h2>
+<h2>Tools in active orbit</h2>
 
 {image("stack", "Technology stack: " + ', '.join(data['stack']))}
 
@@ -110,7 +110,7 @@ def readme(data):
 
 {separator}
 
-<h2>Built, shipped, shared</h2>
+<h2>A universe of work</h2>
 
 {image("projects", "Project constellation: " + ', '.join(project['name'] for project in data['projects']))}
 
@@ -221,10 +221,10 @@ def main():
 <style>
 *{{box-sizing:border-box}}body{{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}}
 article{{max-width:1012px;margin:32px auto;padding:32px 40px;border:1px solid #30363d;border-radius:8px;background:#0d1117}}
-a{{color:#79c0ff;text-decoration:none}}a:hover{{text-decoration:underline}}img{{max-width:100%;height:auto;vertical-align:middle}}
-h2{{font-size:24px;margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid #30363d}}p{{margin:0 0 16px}}sub{{font-size:12px;color:#9daec4}}
+a{{color:#58a6ff;text-decoration:none}}a:hover{{text-decoration:underline}}img{{max-width:100%;height:auto;vertical-align:middle}}
+h2{{font-size:24px;margin:28px 0 16px;padding-bottom:8px;border-bottom:1px solid #30363d}}p{{margin:0 0 16px}}sub{{font-size:12px;color:#8b949e}}
 table{{border-collapse:collapse;width:100%;margin:16px 0 24px;table-layout:fixed}}td{{padding:16px;border:1px solid #30363d;overflow-wrap:anywhere}}td p:last-child{{margin-bottom:0}}
-code{{font:13px Consolas,monospace;background:#182232;padding:3px 6px;border-radius:6px}}strong{{font-weight:600}}
+code{{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;background:#161b22;border:1px solid #262c36;padding:2px 6px;border-radius:6px}}strong{{font-weight:600}}
 @media(max-width:640px){{article{{margin:0;padding:20px 12px;border:0}}td{{padding:10px;font-size:13px}}}}
 </style></head><body><article>{preview_body}</article></body></html>
 '''

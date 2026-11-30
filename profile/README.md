@@ -1,6 +1,6 @@
 # Profile source
 
-The root `README.md` uses eight locally generated animated Aurora SVGs and the actual GitHub avatar from GitHub's image host. The Living Identity hero reconstructs that avatar as a colored ASCII portrait, alongside a dimensional ASCII rendering of `NGUYEN VAN VINH`.
+The root `README.md` uses eight locally generated animated Carbon SVGs and the actual GitHub avatar from GitHub's image host. The Living Identity hero reconstructs that avatar as a colored ASCII portrait, alongside a dimensional ASCII rendering of `NGUYEN VAN VINH`.
 
 ## Build
 

@@ -1,71 +1,122 @@
-"""Local Aurora project constellation and ordered showcase panels."""
+"""Orbital project constellation ('A universe of work') and sequence showcase."""
 
-from textwrap import wrap
+from svg_common import (
+    BG,
+    DASH,
+    DIM,
+    INDIGO,
+    LINE,
+    MUTED,
+    WHITE,
+    heading,
+    lang_color,
+    orbital_node,
+    svg,
+    text,
+)
 
-from svg_common import CYAN, GREEN, LINE, MUTED, PURPLE, WHITE, heading, pill, rect, svg, text
 
-
-COLORS = (CYAN, PURPLE, GREEN, CYAN)
-
-
-def _project_card(project, index, x, y, width=432):
-    color = COLORS[index % len(COLORS)]
-    body = rect(x, y, width, 134, "#101a2c", color, 18, 'stroke-opacity=".45"')
-    body += rect(x + 18, y + 20, 4, 26, color, "none", 2)
-    body += text(x + 36, y + 39, project["name"], 18, WHITE, 700)
-    body += text(x + width - 20, y + 36, f"0{index + 1}", 11, color, anchor="end", mono=True)
-    for line_index, line in enumerate(wrap(project["description"], width=49)[:2]):
-        body += text(x + 22, y + 65 + line_index * 17, line, 13, MUTED)
-    body += pill(x + 22, y + 95, project["language"], color)
-    body += text(x + width - 22, y + 116, f'{project["stars"]} stars', 12, MUTED, anchor="end", mono=True)
-    return f'<g class="float" style="animation-delay:-{index * 1.4}s">{body}</g>'
+def _star_label(project):
+    stars = project["stars"]
+    unit = "star" if stars == 1 else "stars"
+    return f'{project["language"]} · {stars} {unit}'
 
 
 def _constellation(projects):
-    body = heading("PROJECT CONSTELLATION", "Built, shipped, shared", "SELECTED PUBLIC REPOSITORIES")
-    body += '<ellipse cx="600" cy="280" rx="210" ry="168" fill="url(#cyan-glow)"/>'
-    # All four paths converge on one visual hub; no activity or dates are implied.
-    for index, (target_x, target_y) in enumerate(((476, 196), (724, 196), (476, 362), (724, 362))):
-        color = COLORS[index]
-        path = f'M600 279 Q{target_x} 279 {target_x} {target_y}'
-        body += f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity=".2" stroke-width="2"/>'
-        body += f'<path class="flow" d="{path}" fill="none" stroke="{color}" stroke-opacity=".65" stroke-width="1.4"/>'
-        body += f'<circle cx="{target_x}" cy="{target_y}" r="4" fill="{color}"/>'
-    body += f'<circle cx="600" cy="279" r="69" fill="#0b1526" stroke="{LINE}"/>'
-    body += '<circle class="pulse" cx="600" cy="279" r="59" fill="none" stroke="url(#aurora)" stroke-width="1.5"/>'
-    body += f'<path d="M580 253L566 266L580 279M620 253L634 266L620 279M606 248L594 285" fill="none" stroke="{CYAN}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
-    body += text(600, 309, "OPEN SOURCE", 10, MUTED, 600, "middle", mono=True, extra='letter-spacing="1"')
-    positions = ((44, 129), (724, 129), (44, 295), (724, 295))
-    for index, (project, (x, y)) in enumerate(zip(projects, positions)):
-        body += _project_card(project, index, x, y)
-    body += text(600, 466, "Ideas connected through code, tools, and public work.", 13, MUTED, anchor="middle")
+    body = heading("PROJECT CONSTELLATION", "A universe of work", "SELECTED PUBLIC REPOSITORIES")
+
+    hub_x, hub_y = 594, 282
+    satellites = (
+        (228, 228, 390, 282, 42, False, -1.2),
+        (960, 198, 815, 280, 42, True, -2.6),
+        (908, 408, 825, 284, 40, False, -4.1),
+    )
+
+    # Render curved dotted orbital trajectories behind the translucent planetary nodes
+    curves = []
+    for index, (sx, sy, qx, qy, _, _, _) in enumerate(satellites):
+        if index + 1 >= len(projects):
+            break
+        sat_project = projects[index + 1]
+        sat_color = lang_color(sat_project["language"], INDIGO)
+        path = f"M{hub_x} {hub_y} Q{qx} {qy} {sx} {sy}"
+        curves.append((path, sat_color, 6.5 + index * 1.4))
+        body += (f'<path d="{path}" fill="none" stroke="#263556" stroke-width="1.5" '
+                 f'stroke-dasharray="4 9" stroke-linecap="round" class="flow"/>')
+
+    # Subtle traveling telemetry pulses along each orbital path
+    body += '<g aria-hidden="true">'
+    for path, color, dur in curves:
+        body += (f'<circle r="2.2" fill="{color}" opacity=".75">'
+                 f'<animateMotion dur="{dur:.1f}s" repeatCount="indefinite" path="{path}"/>'
+                 f'</circle>')
+    body += '</g>'
+
+    # Central primary repository planet
+    if projects:
+        hub = projects[0]
+        hub_color = lang_color(hub["language"], INDIGO)
+        # Render the hub without vertical float on its connector origin so curves stay anchored,
+        # while the outer dashed orbit ring spins and inner aura gently pulses
+        body += (
+            f'<g transform="translate({hub_x} {hub_y})">'
+            f'<circle r="94" fill="none" stroke="{hub_color}" stroke-opacity=".36" '
+            f'stroke-width="1.25" stroke-dasharray="18 13" class="orbit-cw"/>'
+            f'<circle r="83" fill="none" stroke="{hub_color}" stroke-opacity=".14" '
+            f'stroke-width="1" class="pulse"/>'
+            f'</g>'
+            f'<circle cx="{hub_x}" cy="{hub_y}" r="76" fill="{hub_color}" fill-opacity=".19" '
+            f'stroke="{hub_color}" stroke-opacity=".82" stroke-width="1.4"/>'
+        )
+        from svg_common import lang_icon
+        body += lang_icon(hub["language"], hub_x, hub_y, scale=1.28, color=hub_color)
+        body += text(hub_x, hub_y + 128, hub["name"], 21, WHITE, 600, "middle", mono=True)
+        body += text(hub_x, hub_y + 153, _star_label(hub), 13.5, MUTED, 400, "middle", mono=True)
+
+    # Satellite repository planets
+    for index, (sx, sy, _, _, radius, cw, delay) in enumerate(satellites):
+        if index + 1 >= len(projects):
+            break
+        project = projects[index + 1]
+        color = lang_color(project["language"], INDIGO)
+        body += orbital_node(sx, sy, radius, color, project["language"],
+                             clockwise=cw, icon_scale=1.02, delay=delay)
+        body += text(sx, sy + radius + 44, project["name"], 19, WHITE, 600, "middle", mono=True)
+        body += text(sx, sy + radius + 68, _star_label(project), 13, MUTED, 400, "middle", mono=True)
+
     return svg(
-        492,
+        548,
         body,
         "Selected project constellation",
-        "Four selected public repositories connected in an animated Aurora constellation: "
+        "Four selected public repositories connected in an animated orbital constellation: "
         + ", ".join(project["name"] for project in projects)
         + ". Star counts are updated from public GitHub repository data.",
     )
 
 
 def _timeline(projects):
-    body = heading("PROJECT SHOWCASE", "The trail behind the builds", "DISPLAY ORDER / NO RELEASE DATES")
-    body += f'<path d="M177 143H1023" stroke="{LINE}" stroke-width="2"/>'
-    body += '<path class="flow" d="M177 143H1023" stroke="url(#aurora)" stroke-width="2" fill="none"/>'
+    body = heading("PROJECT SHOWCASE", "The trail behind the builds", "DISPLAY ORDER · NO RELEASE DATES")
+    track_y = 206
+    body += (f'<line x1="154" y1="{track_y}" x2="1046" y2="{track_y}" '
+             f'stroke="{DASH}" stroke-width="1.6" stroke-dasharray="5 10"/>')
+    body += (f'<path class="flow" d="M154 {track_y}H1046" stroke="#364b78" '
+             f'stroke-width="1.6" fill="none"/>')
+    body += (f'<circle r="2.4" fill="#58a6ff" opacity=".75" aria-hidden="true">'
+             f'<animateMotion dur="9s" repeatCount="indefinite" path="M154 {track_y}H1046"/>'
+             f'</circle>')
+
     for index, project in enumerate(projects):
-        x = 44 + index * 282
-        cx = x + 133
-        color = COLORS[index]
-        body += f'<circle class="pulse" cx="{cx}" cy="143" r="20" fill="#101a2c" stroke="{color}" stroke-opacity=".6"/>'
-        body += text(cx, 147, f"0{index + 1}", 11, color, 600, "middle", mono=True)
-        body += f'<path d="M{cx} 163V178" stroke="{color}" stroke-opacity=".5"/>'
-        body += rect(x, 178, 266, 87, "#101a2c", LINE, 14)
-        body += text(x + 18, 209, project["name"], 17 if len(project["name"]) > 16 else 18, WHITE, 700)
-        body += text(x + 18, 241, project["language"], 12, color, mono=True)
-        body += text(x + 248, 241, f'{project["stars"]} stars', 11, MUTED, anchor="end", mono=True)
+        cx = 186 + index * 276
+        color = lang_color(project["language"], INDIGO)
+        body += text(cx, 140, f"0{index + 1}", 11, DIM, 600, "middle", mono=True, extra='letter-spacing="1.6"')
+        body += orbital_node(cx, track_y, 34, color, project["language"],
+                             clockwise=(index % 2 == 0), icon_scale=.92, delay=-index * 1.3)
+        name_size = 16.5 if len(project["name"]) > 16 else 18
+        body += text(cx, 282, project["name"], name_size, WHITE, 600, "middle", mono=True)
+        body += text(cx, 305, _star_label(project), 12.5, MUTED, 400, "middle", mono=True)
+
     return svg(
-        300,
+        344,
         body,
         "Ordered project showcase",
         "A visual sequence of the four selected repositories in display order. "
@@ -74,7 +125,7 @@ def _timeline(projects):
 
 
 def build(data):
-    """Return two standalone panels using only the supplied project data."""
+    """Return two standalone orbital project panels using only supplied project data."""
     live = data.get("snapshot", {}).get("source") == "GitHub"
     projects = [dict(project, stars=project["stars"] if live else "—") for project in data["projects"][:4]]
     return {"projects.svg": _constellation(projects), "timeline.svg": _timeline(projects)}

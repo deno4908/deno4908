@@ -1,41 +1,216 @@
-"""Small, dependency-free SVG helpers shared by the profile panels."""
+"""Dependency-free SVG primitives, orbital animations, and vector icons."""
 
 from html import escape
 
 WIDTH = 1200
-BG = "#080d1b"
-PANEL = "#101a2c"
-LINE = "#283751"
-WHITE = "#ecf4ff"
-MUTED = "#92a6c4"
-CYAN = "#67e8f9"
-PURPLE = "#b798ff"
-GREEN = "#87f5c6"
-FONT = "Arial, Helvetica, sans-serif"
-MONO = "Consolas, 'Courier New', monospace"
+
+# Exact deep-space palette matched to the reference orbital aesthetic
+BG = "#080c18"
+WELL = "#050811"
+PANEL = "#0c1222"
+PANEL_ALT = "#10182c"
+LINE = "#19233c"
+DASH = "#1c2742"
+WHITE = "#edf4ff"
+MUTED = "#6e7d96"
+DIM = "#46536b"
+
+# Restrained semantic accents (no neon rainbow glow)
+BLUE = "#58a6ff"
+INDIGO = "#6878c6"
+GOLD = "#f1e05a"
+EMERALD = "#3fb950"
+ORANGE = "#da5b0b"
+
+# Backward-compatible aliases
+CYAN = BLUE
+PURPLE = INDIGO
+GREEN = EMERALD
+AMBER = GOLD
+SILVER = "#9aa8c2"
+
+FONT = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+MONO = FONT
+
+LANG_COLORS = {
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Python": "#3572a5",
+    "Jupyter Notebook": "#da5b0b",
+    "HTML": "#e34c26",
+    "CSS": "#5686c2",
+    "PLpgSQL": "#4a82b0",
+    "Solidity": "#8b95b8",
+    "C#": "#3fb950",
+    "C++": "#cf6a76",
+    "C": "#8b9bb4",
+    "Java": "#d29922",
+    "Shell": "#3fb950",
+    "Open source": "#6878c6",
+}
+
+_STARS = (
+    (78, 34, 1.0, .24, 0),
+    (214, 62, 1.2, .18, 1.4),
+    (388, 28, .9, .28, 2.7),
+    (532, 54, 1.1, .20, .8),
+    (718, 36, 1.3, .26, 3.1),
+    (894, 66, .9, .18, 1.9),
+    (1068, 32, 1.1, .25, 4.0),
+    (1142, 88, 1.0, .20, 2.2),
+    (96, 196, 1.1, .22, 3.5),
+    (342, 168, .9, .16, 1.1),
+    (664, 148, 1.0, .18, 2.9),
+    (1118, 224, 1.2, .22, .5),
+    (64, 382, 1.0, .18, 2.4),
+    (448, 412, 1.1, .20, 1.7),
+    (812, 438, .9, .16, 3.8),
+    (1134, 404, 1.1, .24, 1.2),
+)
 
 
-def text(x, y, value, size=18, color=WHITE, weight=400, anchor="start", mono=False, extra=""):
+def lang_color(name, fallback=INDIGO):
+    return LANG_COLORS.get(name, fallback)
+
+
+def text(x, y, value, size=16, color=WHITE, weight=500, anchor="start", mono=True, extra=""):
+    family = MONO if mono else SANS
     return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
             f'font-weight="{weight}" text-anchor="{anchor}" '
-            f'font-family="{MONO if mono else FONT}" {extra}>{escape(str(value))}</text>')
+            f'font-family="{family}" {extra}>{escape(str(value))}</text>')
 
 
-def rect(x, y, width, height, fill=PANEL, stroke=LINE, radius=18, extra=""):
+def rect(x, y, width, height, fill=PANEL, stroke=LINE, radius=16, extra=""):
     return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" '
             f'rx="{radius}" fill="{fill}" stroke="{stroke}" {extra}/>')
 
 
-def pill(x, y, label, color=CYAN, width=None):
+def pill(x, y, label, color=BLUE, width=None):
     width = width or len(label) * 8 + 28
-    return (rect(x, y, width, 30, "#101e31", color, 15, 'stroke-opacity=".45"')
-            + text(x + width / 2, y + 20, label, 12, color, 600, "middle", mono=True))
+    return (rect(x, y, width, 28, BG, color, 14, f'fill-opacity=".6" stroke-opacity=".42"')
+            + text(x + width / 2, y + 18.5, label, 11.5, color, 600, "middle", mono=True))
 
 
-def heading(kicker, title, note=""):
-    return (text(44, 42, kicker, 12, CYAN, 600, mono=True, extra='letter-spacing="2.4"')
-            + text(44, 86, title, 30, WHITE, 700)
-            + (text(1156, 42, note, 11, MUTED, anchor="end", mono=True) if note else ""))
+def dashed_rule(y=108, x1=58, x2=1142):
+    return (f'<line x1="{x1}" y1="{y}" x2="{x2}" y2="{y}" '
+            f'stroke="{DASH}" stroke-width="1.5" stroke-dasharray="9 15" stroke-linecap="round"/>')
+
+
+def heading(kicker, title, note="", divider=True):
+    out = text(48, 40, kicker.upper(), 12, MUTED, 600, mono=True, extra='letter-spacing="3.2"')
+    out += text(48, 80, title, 29, WHITE, 600, mono=True)
+    if note:
+        out += text(1152, 40, note.upper(), 10.5, DIM, 500, anchor="end", mono=True, extra='letter-spacing="1.8"')
+    if divider:
+        out += dashed_rule(108)
+    return out
+
+
+def lang_icon(name, cx, cy, scale=1.0, color=None):
+    """Render a clean vector emblem for programming languages centered at (cx, cy)."""
+    tone = color or lang_color(name)
+    transform = f'transform="translate({cx} {cy}) scale({scale:.3f})"'
+    if name == "JavaScript":
+        return (
+            f'<g {transform} aria-hidden="true">'
+            f'<rect x="-15" y="-15" width="30" height="30" rx="4" fill="{tone}"/>'
+            f'<text x="11" y="11" fill="{BG}" font-size="14.5" font-weight="800" '
+            f'text-anchor="end" font-family="{SANS}">JS</text>'
+            f'</g>'
+        )
+    if name == "TypeScript":
+        return (
+            f'<g {transform} aria-hidden="true">'
+            f'<rect x="-15" y="-15" width="30" height="30" rx="4" fill="{tone}"/>'
+            f'<text x="11.5" y="11" fill="{WHITE}" font-size="14" font-weight="800" '
+            f'text-anchor="end" font-family="{SANS}">TS</text>'
+            f'</g>'
+        )
+    if name == "Python":
+        return (
+            f'<g {transform} aria-hidden="true">'
+            # Top/left snake + bottom/right snake stylized cleanly in 32x32 space
+            f'<path d="M-1 -14c-6 0-6 2.8-6 5.5v2.5h6.5v1.3H-10c-3.2 0-5.5 2.3-5.5 6.2s2.1 6 5 6h2.7v-3.2c0-2.8 2.2-5 5-5h6.8c2.4 0 4.3-1.9 4.3-4.3v-4.5C8.3-12.2 5.3-14-1-14z" fill="{tone}"/>'
+            f'<circle cx="-3.6" cy="-10.3" r="1.25" fill="{BG}"/>'
+            f'<path d="M1 14c6 0 6-2.8 6-5.5V6H.5V4.7H10c3.2 0 5.5-2.3 5.5-6.2s-2.1-6-5-6H7.8v3.2c0 2.8-2.2 5-5 5h-6.8c-2.4 0-4.3 1.9-4.3 4.3v4.5C-8.3 12.2-5.3 14 1 14z" fill="{tone}" fill-opacity=".82"/>'
+            f'<circle cx="3.6" cy="10.3" r="1.25" fill="{BG}"/>'
+            f'</g>'
+        )
+    if name == "Jupyter Notebook":
+        return (
+            f'<g {transform} aria-hidden="true">'
+            f'<ellipse cx="0" cy="0" rx="14" ry="5.5" transform="rotate(-22)" fill="none" stroke="{tone}" stroke-width="2.3"/>'
+            f'<circle cx="9.5" cy="-10.5" r="2.4" fill="{tone}"/>'
+            f'<circle cx="-11" cy="9.5" r="2.9" fill="{tone}" fill-opacity=".85"/>'
+            f'<circle cx="-8.5" cy="-9" r="1.7" fill="{MUTED}"/>'
+            f'</g>'
+        )
+    if name == "HTML":
+        return (
+            f'<g {transform} aria-hidden="true" fill="none" stroke="{tone}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M-6 -7l-7 7 7 7M6 -7l7 7-7 7M2.5 -10l-5 20"/>'
+            f'</g>'
+        )
+    if name == "CSS":
+        return (
+            f'<g {transform} aria-hidden="true" fill="none" stroke="{tone}" stroke-width="2.1" stroke-linecap="round">'
+            f'<path d="M-5 -10l-3 20M5 -10l-3 20M-11 -4h21M-12 4h21"/>'
+            f'</g>'
+        )
+    if name == "PLpgSQL":
+        return (
+            f'<g {transform} aria-hidden="true" fill="none" stroke="{tone}" stroke-width="2">'
+            f'<ellipse cx="0" cy="-8" rx="10" ry="4"/>'
+            f'<path d="M-10 -8v8c0 2.2 4.5 4 10 4s10-1.8 10-4v-8"/>'
+            f'<path d="M-10 0v8c0 2.2 4.5 4 10 4s10-1.8 10-4V0"/>'
+            f'</g>'
+        )
+    if name == "Solidity":
+        return (
+            f'<g {transform} aria-hidden="true" fill="{tone}">'
+            f'<polygon points="0,-14 10,-2 0,3 -10,-2" fill-opacity=".95"/>'
+            f'<polygon points="0,14 10,1 0,6 -10,1" fill-opacity=".68"/>'
+            f'</g>'
+        )
+    # Default rounded-square monogram badge (matches the [OP] emblem in the reference)
+    code = name[:2].upper()
+    return (
+        f'<g {transform} aria-hidden="true">'
+        f'<rect x="-14" y="-14" width="28" height="28" rx="6.5" fill="{tone}" fill-opacity=".12" '
+        f'stroke="{tone}" stroke-opacity=".75" stroke-width="1.6"/>'
+        f'<text x="0" y="4.2" fill="{tone}" font-size="11.5" font-weight="700" '
+        f'text-anchor="middle" font-family="{MONO}">{escape(code)}</text>'
+        f'</g>'
+    )
+
+
+def orbital_node(cx, cy, radius, color, icon_name, clockwise=True, icon_scale=1.0, delay=0.0):
+    """Render a translucent planetary node with rotating outer dashed orbit ring and center icon."""
+    orbit_r = radius + max(11, round(radius * .22))
+    spin_class = "orbit-cw" if clockwise else "orbit-ccw"
+    dash = "16 12" if radius >= 60 else "13 10"
+    return (
+        f'<g class="float" style="animation-delay:{delay:.1f}s">'
+        f'<g transform="translate({cx} {cy})">'
+        f'<circle r="{orbit_r}" fill="none" stroke="{color}" stroke-opacity=".34" '
+        f'stroke-width="1.2" stroke-dasharray="{dash}" class="{spin_class}"/>'
+        f'</g>'
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{BG}"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{color}" fill-opacity=".19" '
+        f'stroke="{color}" stroke-opacity=".78" stroke-width="1.4"/>'
+        + lang_icon(icon_name, cx, cy, scale=icon_scale, color=color)
+        + '</g>'
+    )
+
+
+def _starfield(height):
+    out = '<g aria-hidden="true">'
+    for x, y, r, opacity, delay in _STARS:
+        if y < height - 18:
+            out += (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{MUTED}" opacity="{opacity}" '
+                    f'class="twinkle" style="animation-delay:-{delay}s"/>')
+    return out + '</g>'
 
 
 def svg(height, body, title, description):
@@ -43,30 +218,33 @@ def svg(height, body, title, description):
 <title id="title">{escape(title)}</title>
 <desc id="desc">{escape(description)}</desc>
 <defs>
-  <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1"><stop stop-color="{CYAN}"/><stop offset=".5" stop-color="{PURPLE}"/><stop offset="1" stop-color="{GREEN}"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="{PURPLE}" stop-opacity=".2"/><stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="cyan-glow"><stop stop-color="{CYAN}" stop-opacity=".14"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></radialGradient>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="{LINE}" stroke-width=".7" opacity=".35"/></pattern>
-  <clipPath id="bounds"><rect x="1" y="1" width="1198" height="{height - 2}" rx="24"/></clipPath>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{BLUE}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{GOLD}"/></linearGradient>
+  <radialGradient id="nebula"><stop stop-color="#1d2d50" stop-opacity=".24"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
+  <clipPath id="bounds"><rect x="1" y="1" width="1198" height="{height - 2}" rx="18"/></clipPath>
 </defs>
 <style>
-  .float{{animation:float 7s ease-in-out infinite}}
+  .float{{animation:float 7.5s ease-in-out infinite}}
   .pulse{{animation:pulse 4s ease-in-out infinite}}
-  .flow{{stroke-dasharray:7 12;animation:flow 12s linear infinite}}
+  .twinkle{{animation:twinkle 5.5s ease-in-out infinite}}
+  .flow{{stroke-dasharray:4 9;animation:flow 16s linear infinite}}
+  .orbit-cw{{transform-box:fill-box;transform-origin:center;animation:spin-cw 34s linear infinite}}
+  .orbit-ccw{{transform-box:fill-box;transform-origin:center;animation:spin-ccw 28s linear infinite}}
   .blink{{animation:blink 1.5s step-end infinite}}
-  @keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-7px)}}}}
-  @keyframes pulse{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
-  @keyframes flow{{to{{stroke-dashoffset:-190}}}}
+  @keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
+  @keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
+  @keyframes twinkle{{0%,100%{{opacity:.12}}50%{{opacity:.42}}}}
+  @keyframes flow{{to{{stroke-dashoffset:-156}}}}
+  @keyframes spin-cw{{to{{transform:rotate(360deg)}}}}
+  @keyframes spin-ccw{{to{{transform:rotate(-360deg)}}}}
   @keyframes blink{{50%{{opacity:0}}}}
-  @media (prefers-reduced-motion:reduce){{.float,.pulse,.flow,.blink{{animation:none}}}}
+  @media (prefers-reduced-motion:reduce){{.float,.pulse,.twinkle,.flow,.orbit-cw,.orbit-ccw,.blink{{animation:none}}}}
 </style>
 <g clip-path="url(#bounds)">
 <rect width="1200" height="{height}" fill="{BG}"/>
-<rect width="1200" height="{height}" fill="url(#grid)"/>
-<ellipse cx="1060" cy="30" rx="500" ry="340" fill="url(#glow)"/>
-<ellipse cx="100" cy="{height}" rx="440" ry="260" fill="url(#cyan-glow)"/>
+<ellipse cx="600" cy="{round(height * .55)}" rx="520" ry="{round(height * .48)}" fill="url(#nebula)"/>
+{_starfield(height)}
 {body}
 </g>
-<rect x="1" y="1" width="1198" height="{height - 2}" rx="24" fill="none" stroke="{LINE}"/>
+<rect x="1" y="1" width="1198" height="{height - 2}" rx="18" fill="none" stroke="{LINE}" stroke-width="1.2"/>
 </svg>
 '''
