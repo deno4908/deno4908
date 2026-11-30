@@ -1,6 +1,6 @@
 <div align="center">
   <p><sub>AURORA PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
-  <img src="./assets/profile/hero.svg" width="100%" alt="Nguyễn Văn Vinh — portrait, animated Aurora identity and ASCII DENO signature">
+  <img src="./assets/profile/hero.svg" width="100%" alt="Nguyễn Văn Vinh animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name">
   <p><strong>Frontend &amp; full-stack development</strong> · Vietnam · the public internet</p>
   <p>Building useful things and sharing the work in public.</p>
   <p><a href="https://github.com/deno4908">GitHub</a> · <a href="https://github.com/deno4908?tab=repositories">Explore repositories</a></p>

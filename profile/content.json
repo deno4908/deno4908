@@ -1,0 +1,29 @@
+{
+  "username": "deno4908",
+  "name": "Nguyễn Văn Vinh",
+  "role": "Frontend & full-stack development",
+  "location": "Vietnam · the public internet",
+  "bio": "Building useful things and sharing the work in public.",
+  "github": "https://github.com/deno4908",
+  "avatar": {
+    "url": "https://avatars.githubusercontent.com/u/154745352?u=74ca739d701c0f695686da040482871d1e420104&v=4",
+    "file": "assets/profile/github-avatar.png"
+  },
+  "focus": ["Jupyter Notebook", "Python", "TypeScript"],
+  "stack": ["Jupyter Notebook", "Python", "TypeScript", "JavaScript", "CSS", "PLpgSQL", "HTML", "Solidity"],
+  "snapshot": {
+    "source": "Values supplied in the original profile preview; not automatically refreshed.",
+    "repos": 14,
+    "stars": 28,
+    "contributions": 245,
+    "followers": 20,
+    "current_streak": 7,
+    "active_days": 37
+  },
+  "projects": [
+    {"name": "KEYNEST", "description": "A selected project from this public body of work.", "language": "JavaScript", "stars": 0, "url": "https://github.com/deno4908/KEYNEST"},
+    {"name": "GOLIKE_TOOL", "description": "TOOL AUTO GOLIKE BY DENO", "language": "Python", "stars": 12, "url": "https://github.com/deno4908/GOLIKE_TOOL"},
+    {"name": "Mediafire_TOOL", "description": "TOOL Reg ACC mediafire và thêm mã mời", "language": "Python", "stars": 5, "url": "https://github.com/deno4908/Mediafire_TOOL"},
+    {"name": "agl-launcher-updates", "description": "A selected project from this public body of work.", "language": "Open source", "stars": 3, "url": "https://github.com/deno4908/agl-launcher-updates"}
+  ]
+}
