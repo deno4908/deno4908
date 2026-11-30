@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="328" viewBox="0 0 1200 328" role="img" aria-labelledby="title desc">
+<title id="title">Connect with Nguyễn Văn Vinh on GitHub</title>
+<desc id="desc">Contact: https://github.com/deno4908. The surrounding README image links to this GitHub profile.</desc>
+<defs>
+  <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#67e8f9"/><stop offset=".5" stop-color="#b798ff"/><stop offset="1" stop-color="#87f5c6"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#b798ff" stop-opacity=".2"/><stop offset="1" stop-color="#b798ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cyan-glow"><stop stop-color="#67e8f9" stop-opacity=".14"/><stop offset="1" stop-color="#67e8f9" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#283751" stroke-width=".7" opacity=".35"/></pattern>
+  <clipPath id="bounds"><rect x="1" y="1" width="1198" height="326" rx="24"/></clipPath>
+</defs>
+<style>
+  .float{animation:float 7s ease-in-out infinite}
+  .pulse{animation:pulse 4s ease-in-out infinite}
+  .flow{stroke-dasharray:7 12;animation:flow 12s linear infinite}
+  .blink{animation:blink 1.5s step-end infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  @keyframes flow{to{stroke-dashoffset:-190}}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.float,.pulse,.flow,.blink{animation:none}}
+</style>
+<g clip-path="url(#bounds)">
+<rect width="1200" height="328" fill="#080d1b"/>
+<rect width="1200" height="328" fill="url(#grid)"/>
+<ellipse cx="1060" cy="30" rx="500" ry="340" fill="url(#glow)"/>
+<ellipse cx="100" cy="328" rx="440" ry="260" fill="url(#cyan-glow)"/>
+<text x="600" y="48" fill="#67e8f9" font-size="12" font-weight="600" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" letter-spacing="3">KEEP THE SIGNAL MOVING</text><text x="600" y="107" fill="#ecf4ff" font-size="38" font-weight="700" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" >Make something worth noticing</text><text x="600" y="148" fill="#92a6c4" font-size="18" font-weight="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" >Thoughtful collaboration. Ambitious products. Useful open source.</text><rect x="388" y="184" width="424" height="69" rx="34" fill="#132238" stroke="url(#aurora)" /><text x="600" y="226" fill="#ecf4ff" font-size="22" font-weight="600" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" >github.com/deno4908</text><circle cx="348" cy="218" r="4" fill="#67e8f9" class="pulse"/><circle cx="852" cy="218" r="4" fill="#b798ff" class="pulse"/><text x="600" y="292" fill="#92a6c4" font-size="13" font-weight="400" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" >Nguyễn Văn Vinh / deno4908</text>
+</g>
+<rect x="1" y="1" width="1198" height="326" rx="24" fill="none" stroke="#283751"/>
+</svg>
