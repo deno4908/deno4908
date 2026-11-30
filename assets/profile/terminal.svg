@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
+<title id="title">Nguyễn Văn Vinh · Terminal Identity &amp; Signal</title>
+<desc id="desc">Animated macOS terminal window for @deno4908: Building useful things and sharing the work in public. Focus: Jupyter Notebook, Python, TypeScript. GitHub signal: 14 repos, 28 stars, 245 contributions, 20 followers. GitHub data · last change 2026-11-30 18:09:09 UTC · checked ~5m.</desc>
+<defs>
+  <clipPath id="term-frame"><rect x="1" y="1" width="1198" height="390" rx="14"/></clipPath>
+  <clipPath id="term-cmd1"><rect x="224" y="66" width="305" height="32" class="term-type-1"/></clipPath>
+  <clipPath id="term-cmd2"><rect x="224" y="236" width="174" height="32" class="term-type-2"/></clipPath>
+</defs>
+<style>
+  .term-type-1{transform-origin:224px 66px;animation:term-type-1 15s steps(29,end) infinite}
+  .term-caret-1{animation:term-caret-1 15s steps(29,end) infinite}
+  .term-out{opacity:0}
+  .term-bio{animation:term-show-bio 15s linear infinite}
+  .term-f0{animation:term-show-f0 15s linear infinite}
+  .term-f1{animation:term-show-f1 15s linear infinite}
+  .term-f2{animation:term-show-f2 15s linear infinite}
+  .term-f3,.term-f4,.term-f5{animation:term-show-f2 15s linear infinite}
+  .term-tag{animation:term-show-tag 15s linear infinite}
+  .term-p2{animation:term-show-p2 15s linear infinite}
+  .term-type-2{transform-origin:224px 236px;animation:term-type-2 15s steps(16,end) infinite}
+  .term-caret-2{animation:term-caret-2 15s steps(16,end) infinite}
+  .term-s0{animation:term-show-s0 15s linear infinite}
+  .term-s1{animation:term-show-s1 15s linear infinite}
+  .term-s2{animation:term-show-s2 15s linear infinite}
+  .term-s3{animation:term-show-s3 15s linear infinite}
+  .term-idle{animation:term-show-idle 15s linear infinite}
+  .term-blink{animation:term-blink 1.1s step-end infinite}
+  @keyframes term-type-1{0%{transform:scaleX(0)}16%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes term-caret-1{0%{opacity:1;transform:translateX(0)}16%{opacity:1;transform:translateX(295px)}17%,100%{opacity:0;transform:translateX(295px)}}
+  @keyframes term-show-bio{0%,17%{opacity:0}19%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-f0{0%,20%{opacity:0}22%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-f1{0%,22.5%{opacity:0}24.5%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-f2{0%,25%{opacity:0}27%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-tag{0%,27.5%{opacity:0}29.5%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-p2{0%,31%{opacity:0}32.5%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-type-2{0%,33%{transform:scaleX(0)}45%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes term-caret-2{0%,32.9%{opacity:0;transform:translateX(0)}33%{opacity:1;transform:translateX(0)}45%{opacity:1;transform:translateX(164px)}46%,100%{opacity:0;transform:translateX(164px)}}
+  @keyframes term-show-s0{0%,47%{opacity:0}49%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-s1{0%,49.5%{opacity:0}51.5%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-s2{0%,52%{opacity:0}54%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-s3{0%,54.5%{opacity:0}56.5%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-show-idle{0%,58%{opacity:0}60%,94%{opacity:1}100%{opacity:0}}
+  @keyframes term-blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.term-type-1,.term-type-2,.term-caret-1,.term-caret-2,.term-out,.term-blink{animation:none}.term-type-1,.term-type-2{transform:scaleX(1)}.term-out{opacity:1}.term-caret-1,.term-caret-2{display:none}}
+</style>
+<g clip-path="url(#term-frame)">
+  <rect width="1200" height="392" fill="#0b0e14"/>
+  <rect width="1200" height="45" fill="#161b22"/>
+  <line x1="0" y1="45" x2="1200" y2="45" stroke="#2a3038" stroke-width="1"/>
+  <circle cx="26" cy="23" r="6.5" fill="#ff5f56"/>
+  <circle cx="48" cy="23" r="6.5" fill="#ffbd2e"/>
+  <circle cx="70" cy="23" r="6.5" fill="#27c93f"/>
+  <text x="600" y="28" fill="#8b949e" font-size="13.5" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">deno4908@github: ~$ ./identity --signal</text>
+
+  <text x="34" y="88" font-size="16.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#3fb950" font-weight="700">deno4908@github</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#e6edf3">$ </tspan></text>
+  <g clip-path="url(#term-cmd1)">
+    <text x="224" y="88" fill="#e6edf3" font-size="16.5" font-weight="500" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">cat identity.txt &amp;&amp; ls focus/</text>
+  </g>
+  <rect x="224" y="72" width="9" height="19" rx="1.5" fill="#3fb950" class="term-caret-1"/>
+
+  <g class="term-out term-bio">
+    <text x="34" y="126" font-size="15.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#3fb950" font-weight="700">› </tspan><tspan fill="#e6edf3">Building useful things and sharing the work in public.</tspan></text>
+  </g>
+  <g class="term-out term-f0"><rect x="34" y="148" width="202" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="135.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">Jupyter Notebook</text></g><g class="term-out term-f1"><rect x="250" y="148" width="112" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="306.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">Python</text></g><g class="term-out term-f2"><rect x="376" y="148" width="142" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="447.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">TypeScript</text></g>
+  <g class="term-out term-tag">
+    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"># Thoughtful collaboration, ambitious products, and useful open source.</text>
+  </g>
+
+  <g class="term-out term-p2">
+    <text x="34" y="258" font-size="16.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#3fb950" font-weight="700">deno4908@github</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#e6edf3">$ </tspan></text>
+  </g>
+  <g clip-path="url(#term-cmd2)">
+    <text x="224" y="258" fill="#e6edf3" font-size="16.5" font-weight="500" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">gh signal --live</text>
+  </g>
+  <rect x="224" y="242" width="9" height="19" rx="1.5" fill="#3fb950" class="term-caret-2"/>
+
+  <g class="term-out term-s0"><rect x="34" y="280" width="136" height="42" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="102.0" y="306" font-size="15" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#58a6ff" font-weight="700">14</tspan><tspan fill="#8b949e"> repos</tspan></text></g><g class="term-out term-s1"><rect x="184" y="280" width="136" height="42" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="252.0" y="306" font-size="15" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#f1e05a" font-weight="700">28</tspan><tspan fill="#8b949e"> stars</tspan></text></g><g class="term-out term-s2"><rect x="334" y="280" width="214" height="42" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="441.0" y="306" font-size="15" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#3fb950" font-weight="700">245</tspan><tspan fill="#8b949e"> contributions</tspan></text></g><g class="term-out term-s3"><rect x="562" y="280" width="164" height="42" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="644.0" y="306" font-size="15" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#8b9bf4" font-weight="700">20</tspan><tspan fill="#8b949e"> followers</tspan></text></g>
+
+  <g class="term-out term-idle">
+    <text x="34" y="360" font-size="16.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#3fb950" font-weight="700">deno4908@github</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#e6edf3">$ </tspan></text>
+    <rect x="224" y="344" width="9" height="19" rx="1.5" fill="#3fb950" class="term-blink"/>
+    <text x="1166" y="360" fill="#6e7d96" font-size="12" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">GitHub data · last change 2026-11-30 18:09:09 UTC · checked ~5m</text>
+  </g>
+</g>
+<rect x="1" y="1" width="1198" height="390" rx="14" fill="none" stroke="#2a3038" stroke-width="1.2"/>
+</svg>

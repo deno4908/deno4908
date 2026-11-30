@@ -5,27 +5,14 @@
   <p><strong>Frontend &amp; full-stack development</strong> · Vietnam · the public internet</p>
   <p>Building useful things and sharing the work in public.</p>
   <p><a href="https://github.com/deno4908">GitHub</a> · <a href="https://github.com/deno4908?tab=repositories">Explore repositories</a></p>
-  <p><sub>GitHub data · last change 2026-11-30 18:09:09 UTC · checked about every 5 minutes · <a href="https://github.com/deno4908/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
+  <p><sub>GitHub data · last change 2026-11-30 18:09:09 UTC · checked about every 5 minutes · <a href="https://github.com/deno4908/deno4908/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
 </div>
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
 <h2>Identity, with signal</h2>
 
-<table width="100%">
-  <tr>
-    <td width="62%" valign="top">
-      <p>Building useful things and sharing the work in public.</p>
-      <p><strong>Focus:</strong> <code>Jupyter Notebook</code> · <code>Python</code> · <code>TypeScript</code></p>
-      <p><sub>Thoughtful collaboration, ambitious products, and useful open source.</sub></p>
-    </td>
-    <td width="38%" valign="top">
-      <p><code>GITHUB SIGNAL</code></p>
-      <p><strong>14</strong> repos<br><strong>28</strong> stars<br><strong>245</strong> contributions<br><strong>20</strong> followers</p>
-      <p><sub>GitHub data · last change 2026-11-30 18:09:09 UTC · checked about every 5 minutes</sub></p>
-    </td>
-  </tr>
-</table>
+<img src="./assets/profile/terminal.svg" width="100%" alt="Animated terminal identity readout: bio, focus areas, and live GitHub signal">
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
@@ -98,5 +85,5 @@
   <p>I like working with people who care about craft, context, and shipping the useful version.</p>
   <a href="https://github.com/deno4908"><img src="./assets/profile/social.svg" width="100%" alt="Connect with Nguyễn Văn Vinh on GitHub: https://github.com/deno4908"></a>
   <p><a href="https://github.com/deno4908">GitHub</a></p>
-  <p><sub>Nguyễn Văn Vinh · deno4908 · Built with local SVG</sub></p>
+  <p><sub>Nguyễn Văn Vinh · deno4908 · Built with local SVG · <a href="https://github.com/deno4908/deno4908/blob/main/LICENSE">MIT Open Source</a></sub></p>
 </div>

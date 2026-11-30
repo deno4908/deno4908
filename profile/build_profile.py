@@ -70,27 +70,14 @@ def readme(data):
   <p><strong>{escape(data['role'])}</strong> · {escape(data['location'])}</p>
   <p>{escape(data['bio'])}</p>
   <p><a href="{github}">GitHub</a> · <a href="{github}?tab=repositories">Explore repositories</a></p>
-  <p><sub>{data_note} · <a href="{github}/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
+  <p><sub>{data_note} · <a href="{github}/{username}/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
 </div>
 
 {separator}
 
 <h2>Identity, with signal</h2>
 
-<table width="100%">
-  <tr>
-    <td width="62%" valign="top">
-      <p>{escape(data['bio'])}</p>
-      <p><strong>Focus:</strong> {focus}</p>
-      <p><sub>Thoughtful collaboration, ambitious products, and useful open source.</sub></p>
-    </td>
-    <td width="38%" valign="top">
-      <p><code>GITHUB SIGNAL</code></p>
-      <p><strong>{count('repos')}</strong> repos<br><strong>{count('stars')}</strong> stars<br><strong>{count('contributions')}</strong> contributions<br><strong>{count('followers')}</strong> followers</p>
-      <p><sub>{data_note}</sub></p>
-    </td>
-  </tr>
-</table>
+{image("terminal", "Animated terminal identity readout: bio, focus areas, and live GitHub signal")}
 
 {separator}
 
@@ -144,7 +131,7 @@ def readme(data):
   <p>I like working with people who care about craft, context, and shipping the useful version.</p>
   <a href="{github}">{image("social", f"Connect with {data['name']} on GitHub: {data['github']}")}</a>
   <p><a href="{github}">GitHub</a></p>
-  <p><sub>{name} · {username} · Built with local SVG</sub></p>
+  <p><sub>{name} · {username} · Built with local SVG · <a href="{github}/{username}/blob/main/LICENSE">MIT Open Source</a></sub></p>
 </div>
 '''
 
@@ -164,11 +151,11 @@ def validate(panels, markdown, avatar_url, publish=False):
                     assert value.startswith(("#", "data:image/png;base64,")), (filename, value)
         assert not re.search(r"url\(\s*['\"]?https?://", content), filename
     refs = re.findall(r'<img src="([^\"]+)"', markdown)
-    assert len(refs) == 9, refs
+    assert len(refs) == 10, refs
     remote = [unescape(ref) for ref in refs if not ref.startswith("./assets/profile/")]
     assert remote == [avatar_url], remote
     local = [ref for ref in refs if ref.startswith("./assets/profile/")]
-    assert len(local) == 8, local
+    assert len(local) == 9, local
     for ref in local:
         assert Path(ref).name in panels, ref
     assert "<script" not in markdown
@@ -234,11 +221,11 @@ code{{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;background:#161b2
         package_files += sorted(SOURCE.glob("*.py"))
         package_files += [SOURCE / "content.json", SOURCE / "github-data.json", SOURCE / "README.md", SOURCE / "preview.html"]
         package_files += sorted((ROOT / ".github" / "workflows").glob("*.yml"))
-        package_files += [path for path in [ROOT / ".gitignore"] if path.exists()]
+        package_files += [path for path in [ROOT / "LICENSE", ROOT / ".gitignore"] if path.exists()]
         with ZipFile(ROOT / "deno4908-profile.zip", "w", ZIP_DEFLATED) as package:
             for path in package_files:
                 package.write(path, path.relative_to(ROOT).as_posix())
-    print("Validated 8 self-contained SVG panels and the native GitHub avatar image.")
+    print("Validated 9 self-contained SVG panels and the native GitHub avatar image.")
     if avatar is not None:
         print("Packaged deno4908-profile.zip with the publishable files and editable source.")
     else:

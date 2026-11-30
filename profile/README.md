@@ -1,6 +1,14 @@
 # Profile source
 
-The root `README.md` uses eight locally generated animated Carbon SVGs and the actual GitHub avatar from GitHub's image host. The Living Identity hero reconstructs that avatar as a colored ASCII portrait, alongside a dimensional ASCII rendering of `NGUYEN VAN VINH`.
+The root `README.md` uses nine locally generated animated Orbital & Terminal SVGs and the actual GitHub avatar from GitHub's image host. The Living Identity hero reconstructs that avatar as a colored ASCII portrait, alongside a two-tone ANSI Shadow ASCII rendering of `NGUYEN VAN VINH` and an ASCII-framed identity readout.
+
+## Open Source (MIT License)
+
+This profile generator is released under the [MIT License](../LICENSE) — anyone can fork or reuse it for their own GitHub profile with zero external widget services or watermarks:
+
+1. Fork or clone this repository and rename it to `<your-username>/<your-username>`.
+2. Edit `profile/content.json` with your `username`, `name`, `role`, `location`, `bio`, `focus`, and preferred `projects`.
+3. Update the repository guard in `.github/workflows/update-profile.yml` (`github.repository == '<your-username>/<your-username>'`) and push to `main` — GitHub Actions will automatically fetch your live stats, contribution graph, and avatar, then rebuild every SVG panel.
 
 ## Build
 

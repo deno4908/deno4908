@@ -1,5 +1,6 @@
 """Orbital deep-space identity, focus, tech stack, and social panels."""
 
+from html import escape
 from pathlib import Path
 import unicodedata
 
@@ -29,29 +30,265 @@ from svg_common import (
 
 
 _GLYPHS = {
-    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
-    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
-    "G": ("01111", "10000", "10000", "10111", "10001", "10001", "01110"),
-    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
-    "I": ("11111", "00100", "00100", "00100", "00100", "00100", "11111"),
-    "N": ("10001", "11001", "11001", "10101", "10011", "10011", "10001"),
-    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
-    "V": ("10001", "10001", "10001", "10001", "10001", "01010", "00100"),
-    "Y": ("10001", "10001", "01010", "00100", "00100", "00100", "00100"),
-    " ": ("000",) * 7,
-    "?": ("01110", "10001", "00001", "00010", "00100", "00000", "00100"),
+    "A": (
+        " █████╗ ",
+        "██╔══██╗",
+        "███████║",
+        "██╔══██║",
+        "██║  ██║",
+        "╚═╝  ╚═╝",
+    ),
+    "B": (
+        "██████╗ ",
+        "██╔══██╗",
+        "██████╔╝",
+        "██╔══██╗",
+        "██████╔╝",
+        "╚═════╝ ",
+    ),
+    "C": (
+        " ██████╗",
+        "██╔════╝",
+        "██║     ",
+        "██║     ",
+        "╚██████╗",
+        " ╚═════╝",
+    ),
+    "D": (
+        "██████╗ ",
+        "██╔══██╗",
+        "██║  ██║",
+        "██║  ██║",
+        "██████╔╝",
+        "╚═════╝ ",
+    ),
+    "E": (
+        "███████╗",
+        "██╔════╝",
+        "█████╗  ",
+        "██╔══╝  ",
+        "███████╗",
+        "╚══════╝",
+    ),
+    "F": (
+        "███████╗",
+        "██╔════╝",
+        "█████╗  ",
+        "██╔══╝  ",
+        "██║     ",
+        "╚═╝     ",
+    ),
+    "G": (
+        " ██████╗ ",
+        "██╔════╝ ",
+        "██║  ███╗",
+        "██║   ██║",
+        "╚██████╔╝",
+        " ╚═════╝ ",
+    ),
+    "H": (
+        "██╗  ██╗",
+        "██║  ██║",
+        "███████║",
+        "██╔══██║",
+        "██║  ██║",
+        "╚═╝  ╚═╝",
+    ),
+    "I": (
+        "██╗",
+        "██║",
+        "██║",
+        "██║",
+        "██║",
+        "╚═╝",
+    ),
+    "J": (
+        "     ██╗",
+        "     ██║",
+        "     ██║",
+        "██   ██║",
+        "╚█████╔╝",
+        " ╚════╝ ",
+    ),
+    "K": (
+        "██╗  ██╗",
+        "██║ ██╔╝",
+        "█████╔╝ ",
+        "██╔═██╗ ",
+        "██║  ██╗",
+        "╚═╝  ╚═╝",
+    ),
+    "L": (
+        "██╗     ",
+        "██║     ",
+        "██║     ",
+        "██║     ",
+        "███████╗",
+        "╚══════╝",
+    ),
+    "M": (
+        "███╗   ███╗",
+        "████╗ ████║",
+        "██╔████╔██║",
+        "██║╚██╔╝██║",
+        "██║ ╚═╝ ██║",
+        "╚═╝     ╚═╝",
+    ),
+    "N": (
+        "███╗   ██╗",
+        "████╗  ██║",
+        "██╔██╗ ██║",
+        "██║╚██╗██║",
+        "██║ ╚████║",
+        "╚═╝  ╚═══╝",
+    ),
+    "O": (
+        " ██████╗ ",
+        "██╔═══██╗",
+        "██║   ██║",
+        "██║   ██║",
+        "╚██████╔╝",
+        " ╚═════╝ ",
+    ),
+    "P": (
+        "██████╗ ",
+        "██╔══██╗",
+        "██████╔╝",
+        "██╔═══╝ ",
+        "██║     ",
+        "╚═╝     ",
+    ),
+    "Q": (
+        " ██████╗ ",
+        "██╔═══██╗",
+        "██║   ██║",
+        "██║▄▄ ██║",
+        "╚██████╔╝",
+        " ╚══▀▀═╝ ",
+    ),
+    "R": (
+        "██████╗ ",
+        "██╔══██╗",
+        "██████╔╝",
+        "██╔══██╗",
+        "██║  ██║",
+        "╚═╝  ╚═╝",
+    ),
+    "S": (
+        "███████╗",
+        "██╔════╝",
+        "███████╗",
+        "╚════██║",
+        "███████║",
+        "╚══════╝",
+    ),
+    "T": (
+        "████████╗",
+        "╚══██╔══╝",
+        "   ██║   ",
+        "   ██║   ",
+        "   ██║   ",
+        "   ╚═╝   ",
+    ),
+    "U": (
+        "██╗   ██╗",
+        "██║   ██║",
+        "██║   ██║",
+        "██║   ██║",
+        "╚██████╔╝",
+        " ╚═════╝ ",
+    ),
+    "V": (
+        "██╗   ██╗",
+        "██║   ██║",
+        "██║   ██║",
+        "╚██╗ ██╔╝",
+        " ╚████╔╝ ",
+        "  ╚═══╝  ",
+    ),
+    "W": (
+        "██╗    ██╗",
+        "██║    ██║",
+        "██║ █╗ ██║",
+        "██║███╗██║",
+        "╚███╔███╔╝",
+        " ╚══╝╚══╝ ",
+    ),
+    "X": (
+        "██╗  ██╗",
+        "╚██╗██╔╝",
+        " ╚███╔╝ ",
+        " ██╔██╗ ",
+        "██╔╝ ██╗",
+        "╚═╝  ╚═╝",
+    ),
+    "Y": (
+        "██╗   ██╗",
+        "╚██╗ ██╔╝",
+        " ╚████╔╝ ",
+        "  ╚██╔╝  ",
+        "   ██║   ",
+        "   ╚═╝   ",
+    ),
+    "Z": (
+        "███████╗",
+        "╚══███╔╝",
+        "  ███╔╝ ",
+        " ███╔╝  ",
+        "███████╗",
+        "╚══════╝",
+    ),
+    " ": ("  ",) * 6,
+    "?": (
+        "██████╗ ",
+        "╚════██╗",
+        "  ▄███╔╝",
+        "  ▀▀══╝ ",
+        "  ██╗   ",
+        "  ╚═╝   ",
+    ),
 }
 
+_SOLID_CHARS = set("█▀▄")
 
-def _wordmark(value, x, y, width):
-    """Render an extruded seven-row block signature without embedded fonts."""
-    rows = [" ".join(_GLYPHS.get(char, _GLYPHS["?"])[row] for char in value)
-            .replace("1", "█").replace("0", " ") for row in range(7)]
+
+def _wordmark_rows(value):
+    return [" ".join(_GLYPHS.get(char, _GLYPHS["?"])[row] for char in value) for row in range(6)]
+
+
+def _wordmark(rows, x, y, font_size):
+    """Render a crisp two-tone ANSI Shadow ASCII wordmark with guaranteed single-flow alignment."""
+    line_step = round(font_size * 1.05, 2)
     body = '<g aria-hidden="true">'
-    for depth, color in ((8, "#0f1629"), (5, "#18233e"), (2, "#283960"), (0, WHITE)):
-        for row, line in enumerate(rows):
-            body += text(x + depth, y + row * 14.8 + depth, line, 17, color, 700,
-                         mono=True, extra=f'xml:space="preserve" textLength="{width}" lengthAdjust="spacingAndGlyphs"')
+    for row_index, line in enumerate(rows):
+        row_y = round(y + row_index * line_step, 2)
+        spans = []
+        buf = []
+        mode = None
+        for ch in line:
+            kind = "space" if ch == " " else ("face" if ch in _SOLID_CHARS else "shadow")
+            if kind != mode and buf:
+                chunk = "".join(buf)
+                if mode == "face":
+                    spans.append(f'<tspan fill="url(#wordmark-face)">{chunk}</tspan>')
+                elif mode == "shadow":
+                    spans.append(f'<tspan fill="#4c78c2">{chunk}</tspan>')
+                else:
+                    spans.append(chunk)
+                buf = []
+            mode = kind
+            buf.append(ch)
+        if buf:
+            chunk = "".join(buf)
+            if mode == "face":
+                spans.append(f'<tspan fill="url(#wordmark-face)">{chunk}</tspan>')
+            elif mode == "shadow":
+                spans.append(f'<tspan fill="#4c78c2">{chunk}</tspan>')
+            else:
+                spans.append(chunk)
+        body += (f'<text x="{x}" y="{row_y}" font-size="{font_size}" font-weight="600" '
+                 f'text-anchor="start" font-family="ui-monospace, SFMono-Regular, \'SF Mono\', Menlo, Consolas, monospace" '
+                 f'xml:space="preserve">{"".join(spans)}</text>')
     return body + '</g>'
 
 
@@ -85,6 +322,83 @@ def _ascii_avatar(avatar):
     return body + '</g>'
 
 
+def _ascii_identity_block(x, y, ascii_name, data):
+    """Render profile name, role, and bio inside a crisp Unicode ASCII terminal box."""
+    role_ascii = escape(data["role"].upper())
+    bio_raw = data["bio"]
+    if len(bio_raw) > 54:
+        bio_raw = bio_raw[:51].rstrip() + "..."
+    bio_text = escape(bio_raw)
+    name_safe = escape(data["name"])
+    ascii_safe = escape(ascii_name)
+    right_x = 1148
+    font_size = 13.2
+    mono_family = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+
+    def _row(row_y, content):
+        return (f'<text x="{x}" y="{row_y}" font-size="{font_size}" font-weight="500" '
+                f'text-anchor="start" font-family="{mono_family}" xml:space="preserve">{content}</text>')
+
+    border = "#2c3e66"
+    out = '<g aria-hidden="true">'
+    # Top ASCII box border with solid dark knock-out behind label for universal font alignment
+    out += f'<line x1="{x + 10}" y1="{y - 4.2}" x2="{right_x - 10}" y2="{y - 4.2}" stroke="{border}" stroke-width="1.25"/>'
+    out += f'<rect x="{x + 20}" y="{y - 14}" width="218" height="20" fill="#080c18"/>'
+    out += _row(
+        y,
+        f'<tspan fill="{border}">┌─</tspan>'
+        f'<tspan fill="{MUTED}"> [ IDENTITY // ASCII SPEC ] </tspan>',
+    )
+    out += (f'<text x="{right_x}" y="{y}" font-size="{font_size}" font-weight="500" '
+            f'text-anchor="end" fill="{border}" font-family="{mono_family}">┐</text>')
+
+    # Row 1: NAME
+    out += _row(
+        y + 29,
+        f'<tspan fill="{border}">│</tspan>  '
+        f'<tspan fill="{EMERALD}" font-weight="700">&gt; NAME</tspan>'
+        f'<tspan fill="{DIM}"> :: </tspan>'
+        f'<tspan fill="{WHITE}" font-weight="700">{ascii_safe}</tspan>'
+        f'<tspan fill="{DIM}">  //  </tspan>'
+        f'<tspan fill="{MUTED}">{name_safe}</tspan>',
+    )
+    out += (f'<text x="{right_x}" y="{y + 29}" font-size="{font_size}" font-weight="500" '
+            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+
+    # Row 2: ROLE
+    out += _row(
+        y + 56,
+        f'<tspan fill="{border}">│</tspan>  '
+        f'<tspan fill="{BLUE}" font-weight="700">&gt; ROLE</tspan>'
+        f'<tspan fill="{DIM}"> :: </tspan>'
+        f'<tspan fill="{BLUE}">{role_ascii}</tspan>',
+    )
+    out += (f'<text x="{right_x}" y="{y + 56}" font-size="{font_size}" font-weight="500" '
+            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+
+    # Row 3: BIO + blinking ASCII block cursor
+    out += _row(
+        y + 83,
+        f'<tspan fill="{border}">│</tspan>  '
+        f'<tspan fill="{GOLD}" font-weight="700">&gt; BIO </tspan>'
+        f'<tspan fill="{DIM}"> :: </tspan>'
+        f'<tspan fill="#a8b5cc">{bio_text}</tspan> '
+        f'<tspan fill="{EMERALD}" class="blink">█</tspan>',
+    )
+    out += (f'<text x="{right_x}" y="{y + 83}" font-size="{font_size}" font-weight="500" '
+            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+
+    # Bottom ASCII box border
+    out += f'<line x1="{x + 10}" y1="{y + 107.8}" x2="{right_x - 10}" y2="{y + 107.8}" stroke="{border}" stroke-width="1.25"/>'
+    out += f'<rect x="{right_x - 252}" y="{y + 98}" width="234" height="20" fill="#080c18"/>'
+    out += _row(y + 112, f'<tspan fill="{border}">└─</tspan>')
+    out += (f'<text x="{right_x}" y="{y + 112}" font-size="{font_size}" font-weight="500" '
+            f'text-anchor="end" font-family="{mono_family}">'
+            f'<tspan fill="{DIM}"> [ CRAFT · OPEN SOURCE · MIT ] </tspan>'
+            f'<tspan fill="{border}">─┘</tspan></text>')
+    return out + '</g>'
+
+
 def _loading_sequence():
     body = '<g class="identity-loader" aria-hidden="true">'
     body += text(250, 254, "ASSEMBLING IDENTITY", 12, BLUE, 600, "middle", mono=True,
@@ -102,8 +416,9 @@ def hero(data, avatar: Path | None):
     pending = avatar is None
     body = f'''<defs>
 <clipPath id="ascii-avatar-bounds"><rect x="66" y="133" width="370" height="340" rx="12"/></clipPath>
-<clipPath id="identity-name-mask"><rect x="506" y="132" width="645" height="255" class="identity-name-reveal"/></clipPath>
+<clipPath id="identity-name-mask"><rect x="506" y="130" width="648" height="258" class="identity-name-reveal"/></clipPath>
 <linearGradient id="identity-scan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{BLUE}" stop-opacity=".28"/></linearGradient>
+<linearGradient id="wordmark-face" gradientUnits="userSpaceOnUse" x1="506" y1="140" x2="506" y2="365"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#c6d9f7"/></linearGradient>
 </defs>
 <style>
 .identity-avatar{{animation:identity-breathe 7s ease-in-out infinite}}
@@ -164,15 +479,15 @@ def hero(data, avatar: Path | None):
     words = ascii_name.split()
     first_line = words[0] if words else "NGUYEN"
     second_line = " ".join(words[1:]) if len(words) > 1 else "VAN VINH"
+    first_rows = _wordmark_rows(first_line)
+    second_rows = _wordmark_rows(second_line)
+    max_cols = max(len(first_rows[0]), len(second_rows[0]), 1)
+    wm_size = min(16.8, round(638 / (max_cols * .615), 2))
     body += '<g clip-path="url(#identity-name-mask)"><g class="identity-wordmark">'
-    body += _wordmark(first_line, 506, 152, 614)
-    body += _wordmark(second_line, 506, 272, 614)
+    body += _wordmark(first_rows, 506, 152, wm_size)
+    body += _wordmark(second_rows, 506, 274, wm_size)
     body += '</g></g>'
-    body += text(506, 412, data["name"], 28, WHITE, 600, mono=True)
-    body += text(506, 444, data["role"], 17, BLUE, 500, mono=True)
-    body += text(506, 474, data["bio"], 15, MUTED, 400, mono=False)
-    body += dashed_rule(496, 506, 1152)
-    body += text(506, 520, "CRAFT · CONTEXT · USEFUL OPEN SOURCE", 10.5, DIM, 600, mono=True, extra='letter-spacing="2"')
+    body += _ascii_identity_block(506, 404, ascii_name, data)
 
     description = (f'Living Identity for {data["name"]}. The full name {ascii_name} is an extruded block ASCII wordmark. '
                    + ("GitHub avatar pending: the preview deliberately contains no portrait."
@@ -222,32 +537,37 @@ def highlights(data):
 def stack(data):
     body = heading("TECH STACK", "Tools in active orbit", "CHOSEN FOR THE WORK")
     items = data["stack"][:8]
+    per_row = 3 if len(items) in (5, 6) else 4
+    rows = [items[i:i + per_row] for i in range(0, len(items), per_row)]
+    step = 284 if per_row == 4 else 312
 
-    # Subtle horizontal orbital tracks for the two 4-node rows
-    for row_index in range(2):
-        ry = 192 + row_index * 144
-        if len(items) > row_index * 4 + 1:
-            body += f'<line x1="174" y1="{ry}" x2="1026" y2="{ry}" stroke="{DASH}" stroke-width="1.3" stroke-dasharray="3 10"/>'
-
-    for index, name in enumerate(items):
-        col, row = index % 4, index // 4
-        cx = 174 + col * 284
-        cy = 192 + row * 144
-        color = lang_color(name, INDIGO)
-        body += orbital_node(cx, cy, 33, color, name,
-                             clockwise=((col + row) % 2 == 0),
-                             icon_scale=.92,
-                             delay=-index * .9)
-        size = 15.5 if len(name) > 13 else 17
-        body += text(cx, cy + 66, name, size, WHITE, 600, "middle", mono=True)
-        body += text(cx, cy + 86, f"0{index + 1} · ACTIVE", 10.5, MUTED, 500, "middle", mono=True, extra='letter-spacing="1.2"')
+    item_index = 0
+    for row_index, row_items in enumerate(rows):
+        cy = 192 + row_index * 144
+        row_width = (len(row_items) - 1) * step
+        start_x = 600 - row_width / 2
+        if len(row_items) > 1:
+            body += (f'<line x1="{start_x:.1f}" y1="{cy}" x2="{start_x + row_width:.1f}" y2="{cy}" '
+                     f'stroke="{DASH}" stroke-width="1.3" stroke-dasharray="3 10"/>')
+        for col, name in enumerate(row_items):
+            cx = round(start_x + col * step, 1)
+            color = lang_color(name, INDIGO)
+            body += orbital_node(cx, cy, 33, color, name,
+                                 clockwise=((col + row_index) % 2 == 0),
+                                 icon_scale=.92,
+                                 delay=-item_index * .9)
+            size = 15.5 if len(name) > 13 else 17
+            body += text(cx, cy + 66, name, size, WHITE, 600, "middle", mono=True)
+            body += text(cx, cy + 86, f"0{item_index + 1} · ACTIVE", 10.5, MUTED, 500, "middle", mono=True, extra='letter-spacing="1.2"')
+            item_index += 1
 
     live = data.get("snapshot", {}).get("source") == "GitHub"
     caption = "Observed primary languages in public repositories." if live else "Waiting for GitHub language data."
-    body += dashed_rule(428)
-    body += text(600, 456, caption, 13, MUTED, 400, "middle", mono=True)
+    rule_y = 290 if len(rows) == 1 else 428
+    body += dashed_rule(rule_y)
+    body += text(600, rule_y + 28, caption, 13, MUTED, 400, "middle", mono=True)
     return svg(
-        482,
+        rule_y + 54,
         body,
         "Technology stack",
         ("Public-repository primary languages: " if live else "Configured technologies pending refresh: ")
@@ -277,9 +597,173 @@ def social(data):
     )
 
 
+def terminal(data):
+    """Render a macOS-style dark terminal window with animated code typing and live signal chips."""
+    username = escape(data["username"])
+    bio = escape(data["bio"])
+    counts = data.get("snapshot", {})
+    is_live = str(counts.get("source", "")).casefold() == "github"
+    metric = lambda key: escape(f"{int(counts[key]):,}") if is_live and counts.get(key) is not None else "—"
+    updated = escape(str(data.get("updated_at", "")).replace("T", " ").replace("Z", " UTC"))
+    sync_note = (f"GitHub data · last change {updated} · checked ~5m"
+                 if is_live and updated else "Awaiting first automatic GitHub refresh")
+
+    mono_family = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+    prompt_user = f"{username}@github"
+    # Prompt width estimate at 16.5px mono: "<user>@github:~$ "
+    prompt_chars = len(data["username"]) + 11
+    cmd_x = round(34 + prompt_chars * 10.0)
+    cmd1 = "cat identity.txt && ls focus/"
+    cmd2 = "gh signal --live"
+    cmd1_w = round(len(cmd1) * 10.1) + 12
+    cmd2_w = round(len(cmd2) * 10.1) + 12
+
+    def _prompt(y):
+        return (
+            f'<text x="34" y="{y}" font-size="16.5" font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="#3fb950" font-weight="700">{prompt_user}</tspan>'
+            f'<tspan fill="#8b949e">:</tspan>'
+            f'<tspan fill="#58a6ff">~</tspan>'
+            f'<tspan fill="#e6edf3">$ </tspan></text>'
+        )
+
+    # Focus chips matching the screenshot's sleek dark rounded capsules
+    focus_chips = ""
+    fx = 34
+    for idx, item in enumerate(data["focus"][:6]):
+        pw = max(112, len(item) * 10 + 42)
+        focus_chips += (
+            f'<g class="term-out term-f{idx}">'
+            f'<rect x="{fx}" y="148" width="{pw}" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/>'
+            f'<text x="{fx + pw / 2:.1f}" y="173" fill="#58a6ff" font-size="15" font-weight="500" '
+            f'text-anchor="middle" font-family="{mono_family}">{escape(item)}</text>'
+            f'</g>'
+        )
+        fx += pw + 14
+
+    # Live GitHub signal stat chips
+    stats_spec = (
+        (metric("repos"), "repos", "#58a6ff"),
+        (metric("stars"), "stars", "#f1e05a"),
+        (metric("contributions"), "contributions", "#3fb950"),
+        (metric("followers"), "followers", "#8b9bf4"),
+    )
+    stat_chips = ""
+    sx = 34
+    for idx, (val, label, tone) in enumerate(stats_spec):
+        full_len = len(val) + 1 + len(label)
+        pw = max(136, full_len * 10 + 44)
+        stat_chips += (
+            f'<g class="term-out term-s{idx}">'
+            f'<rect x="{sx}" y="280" width="{pw}" height="42" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/>'
+            f'<text x="{sx + pw / 2:.1f}" y="306" font-size="15" text-anchor="middle" font-family="{mono_family}">'
+            f'<tspan fill="{tone}" font-weight="700">{val}</tspan>'
+            f'<tspan fill="#8b949e"> {label}</tspan></text>'
+            f'</g>'
+        )
+        sx += pw + 14
+
+    height = 392
+    title = f'{data["name"]} · Terminal Identity & Signal'
+    desc = (
+        f'Animated macOS terminal window for @{data["username"]}: {data["bio"]} '
+        f'Focus: {", ".join(data["focus"])}. '
+        f'GitHub signal: {metric("repos")} repos, {metric("stars")} stars, '
+        f'{metric("contributions")} contributions, {metric("followers")} followers. {sync_note}.'
+    )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title desc">
+<title id="title">{escape(title)}</title>
+<desc id="desc">{escape(desc)}</desc>
+<defs>
+  <clipPath id="term-frame"><rect x="1" y="1" width="1198" height="{height - 2}" rx="14"/></clipPath>
+  <clipPath id="term-cmd1"><rect x="{cmd_x}" y="66" width="{cmd1_w}" height="32" class="term-type-1"/></clipPath>
+  <clipPath id="term-cmd2"><rect x="{cmd_x}" y="236" width="{cmd2_w}" height="32" class="term-type-2"/></clipPath>
+</defs>
+<style>
+  .term-type-1{{transform-origin:{cmd_x}px 66px;animation:term-type-1 15s steps({len(cmd1)},end) infinite}}
+  .term-caret-1{{animation:term-caret-1 15s steps({len(cmd1)},end) infinite}}
+  .term-out{{opacity:0}}
+  .term-bio{{animation:term-show-bio 15s linear infinite}}
+  .term-f0{{animation:term-show-f0 15s linear infinite}}
+  .term-f1{{animation:term-show-f1 15s linear infinite}}
+  .term-f2{{animation:term-show-f2 15s linear infinite}}
+  .term-f3,.term-f4,.term-f5{{animation:term-show-f2 15s linear infinite}}
+  .term-tag{{animation:term-show-tag 15s linear infinite}}
+  .term-p2{{animation:term-show-p2 15s linear infinite}}
+  .term-type-2{{transform-origin:{cmd_x}px 236px;animation:term-type-2 15s steps({len(cmd2)},end) infinite}}
+  .term-caret-2{{animation:term-caret-2 15s steps({len(cmd2)},end) infinite}}
+  .term-s0{{animation:term-show-s0 15s linear infinite}}
+  .term-s1{{animation:term-show-s1 15s linear infinite}}
+  .term-s2{{animation:term-show-s2 15s linear infinite}}
+  .term-s3{{animation:term-show-s3 15s linear infinite}}
+  .term-idle{{animation:term-show-idle 15s linear infinite}}
+  .term-blink{{animation:term-blink 1.1s step-end infinite}}
+  @keyframes term-type-1{{0%{{transform:scaleX(0)}}16%,94%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+  @keyframes term-caret-1{{0%{{opacity:1;transform:translateX(0)}}16%{{opacity:1;transform:translateX({cmd1_w - 10}px)}}17%,100%{{opacity:0;transform:translateX({cmd1_w - 10}px)}}}}
+  @keyframes term-show-bio{{0%,17%{{opacity:0}}19%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-f0{{0%,20%{{opacity:0}}22%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-f1{{0%,22.5%{{opacity:0}}24.5%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-f2{{0%,25%{{opacity:0}}27%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-tag{{0%,27.5%{{opacity:0}}29.5%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-p2{{0%,31%{{opacity:0}}32.5%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-type-2{{0%,33%{{transform:scaleX(0)}}45%,94%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+  @keyframes term-caret-2{{0%,32.9%{{opacity:0;transform:translateX(0)}}33%{{opacity:1;transform:translateX(0)}}45%{{opacity:1;transform:translateX({cmd2_w - 10}px)}}46%,100%{{opacity:0;transform:translateX({cmd2_w - 10}px)}}}}
+  @keyframes term-show-s0{{0%,47%{{opacity:0}}49%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-s1{{0%,49.5%{{opacity:0}}51.5%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-s2{{0%,52%{{opacity:0}}54%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-s3{{0%,54.5%{{opacity:0}}56.5%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-show-idle{{0%,58%{{opacity:0}}60%,94%{{opacity:1}}100%{{opacity:0}}}}
+  @keyframes term-blink{{50%{{opacity:0}}}}
+  @media (prefers-reduced-motion:reduce){{.term-type-1,.term-type-2,.term-caret-1,.term-caret-2,.term-out,.term-blink{{animation:none}}.term-type-1,.term-type-2{{transform:scaleX(1)}}.term-out{{opacity:1}}.term-caret-1,.term-caret-2{{display:none}}}}
+</style>
+<g clip-path="url(#term-frame)">
+  <rect width="1200" height="{height}" fill="#0b0e14"/>
+  <rect width="1200" height="45" fill="#161b22"/>
+  <line x1="0" y1="45" x2="1200" y2="45" stroke="#2a3038" stroke-width="1"/>
+  <circle cx="26" cy="23" r="6.5" fill="#ff5f56"/>
+  <circle cx="48" cy="23" r="6.5" fill="#ffbd2e"/>
+  <circle cx="70" cy="23" r="6.5" fill="#27c93f"/>
+  <text x="600" y="28" fill="#8b949e" font-size="13.5" font-weight="500" text-anchor="middle" font-family="{mono_family}">{prompt_user}: ~$ ./identity --signal</text>
+
+  {_prompt(88)}
+  <g clip-path="url(#term-cmd1)">
+    <text x="{cmd_x}" y="88" fill="#e6edf3" font-size="16.5" font-weight="500" font-family="{mono_family}">{escape(cmd1)}</text>
+  </g>
+  <rect x="{cmd_x}" y="72" width="9" height="19" rx="1.5" fill="#3fb950" class="term-caret-1"/>
+
+  <g class="term-out term-bio">
+    <text x="34" y="126" font-size="15.5" font-family="{mono_family}"><tspan fill="#3fb950" font-weight="700">› </tspan><tspan fill="#e6edf3">{bio}</tspan></text>
+  </g>
+  {focus_chips}
+  <g class="term-out term-tag">
+    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="{mono_family}"># Thoughtful collaboration, ambitious products, and useful open source.</text>
+  </g>
+
+  <g class="term-out term-p2">
+    {_prompt(258)}
+  </g>
+  <g clip-path="url(#term-cmd2)">
+    <text x="{cmd_x}" y="258" fill="#e6edf3" font-size="16.5" font-weight="500" font-family="{mono_family}">{escape(cmd2)}</text>
+  </g>
+  <rect x="{cmd_x}" y="242" width="9" height="19" rx="1.5" fill="#3fb950" class="term-caret-2"/>
+
+  {stat_chips}
+
+  <g class="term-out term-idle">
+    {_prompt(360)}
+    <rect x="{cmd_x}" y="344" width="9" height="19" rx="1.5" fill="#3fb950" class="term-blink"/>
+    <text x="1166" y="360" fill="#6e7d96" font-size="12" text-anchor="end" font-family="{mono_family}">{sync_note}</text>
+  </g>
+</g>
+<rect x="1" y="1" width="1198" height="{height - 2}" rx="14" fill="none" stroke="#2a3038" stroke-width="1.2"/>
+</svg>
+'''
+
+
 def build(data, avatar: Path | None):
     return {
         "hero.svg": hero(data, avatar),
+        "terminal.svg": terminal(data),
         "highlights.svg": highlights(data),
         "stack.svg": stack(data),
         "social.svg": social(data),
