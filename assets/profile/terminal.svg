@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
 <title id="title">Nguyễn Văn Vinh · Terminal Identity &amp; Signal</title>
-<desc id="desc">Animated macOS terminal window for @deno4908: Building useful things and sharing the work in public. Focus: Jupyter Notebook, Python, TypeScript. GitHub signal: 14 repos, 28 stars, 245 contributions, 20 followers. GitHub data · last change 2026-11-30 18:09:09 UTC · checked ~5m.</desc>
+<desc id="desc">Animated macOS terminal window for @deno4908: Building Python automation, AI CLIs &amp; full-stack TS/Web3. Focus: Jupyter Notebook, Python, TypeScript. GitHub signal: 14 repos, 28 stars, 245 contributions, 20 followers. GitHub data · last change 2026-11-30 18:09:09 UTC · checked ~5m.</desc>
 <defs>
   <clipPath id="term-frame"><rect x="1" y="1" width="1198" height="390" rx="14"/></clipPath>
   <clipPath id="term-cmd1"><rect x="224" y="66" width="305" height="32" class="term-type-1"/></clipPath>
@@ -59,11 +59,11 @@
   <rect x="224" y="72" width="9" height="19" rx="1.5" fill="#3fb950" class="term-caret-1"/>
 
   <g class="term-out term-bio">
-    <text x="34" y="126" font-size="15.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#3fb950" font-weight="700">› </tspan><tspan fill="#e6edf3">Building useful things and sharing the work in public.</tspan></text>
+    <text x="34" y="126" font-size="15.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"><tspan fill="#3fb950" font-weight="700">› </tspan><tspan fill="#e6edf3">Building Python automation, AI CLIs &amp; full-stack TS/Web3.</tspan></text>
   </g>
   <g class="term-out term-f0"><rect x="34" y="148" width="202" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="135.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">Jupyter Notebook</text></g><g class="term-out term-f1"><rect x="250" y="148" width="112" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="306.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">Python</text></g><g class="term-out term-f2"><rect x="376" y="148" width="142" height="40" rx="8" fill="#15171d" stroke="#2a3038" stroke-width="1.2"/><text x="447.0" y="173" fill="#58a6ff" font-size="15" font-weight="500" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">TypeScript</text></g>
   <g class="term-out term-tag">
-    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"># Thoughtful collaboration, ambitious products, and useful open source.</text>
+    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"># From Python automation &amp; AI terminals to TypeScript web apps and on-chain dApps.</text>
   </g>
 
   <g class="term-out term-p2">

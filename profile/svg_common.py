@@ -186,19 +186,24 @@ def lang_icon(name, cx, cy, scale=1.0, color=None):
 
 
 def orbital_node(cx, cy, radius, color, icon_name, clockwise=True, icon_scale=1.0, delay=0.0):
-    """Render a translucent planetary node with rotating outer dashed orbit ring and center icon."""
+    """Render a translucent planetary node with rotating outer dashed orbit ring, orbiting moon, and center icon."""
     orbit_r = radius + max(11, round(radius * .22))
     spin_class = "orbit-cw" if clockwise else "orbit-ccw"
     dash = "16 12" if radius >= 60 else "13 10"
+    moon_r = 2.6 if radius >= 40 else 2.2
     return (
         f'<g class="float" style="animation-delay:{delay:.1f}s">'
         f'<g transform="translate({cx} {cy})">'
-        f'<circle r="{orbit_r}" fill="none" stroke="{color}" stroke-opacity=".34" '
-        f'stroke-width="1.2" stroke-dasharray="{dash}" class="{spin_class}"/>'
+        f'<g class="{spin_class}" style="animation-delay:{delay:.1f}s">'
+        f'<circle r="{orbit_r}" fill="none" stroke="{color}" stroke-opacity=".38" '
+        f'stroke-width="1.2" stroke-dasharray="{dash}"/>'
+        f'<circle cx="{orbit_r}" cy="0" r="{moon_r}" fill="{color}" opacity=".9"/>'
+        f'<circle cx="{orbit_r}" cy="0" r="{moon_r + 2.2:.1f}" fill="{color}" opacity=".22"/>'
+        f'</g>'
         f'</g>'
         f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{BG}"/>'
         f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{color}" fill-opacity=".19" '
-        f'stroke="{color}" stroke-opacity=".78" stroke-width="1.4"/>'
+        f'stroke="{color}" stroke-opacity=".82" stroke-width="1.4"/>'
         + lang_icon(icon_name, cx, cy, scale=icon_scale, color=color)
         + '</g>'
     )
@@ -210,6 +215,12 @@ def _starfield(height):
         if y < height - 18:
             out += (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{MUTED}" opacity="{opacity}" '
                     f'class="twinkle" style="animation-delay:-{delay}s"/>')
+    # Occasional subtle shooting star gliding across the deep-space backdrop
+    sy = min(130, round(height * .32))
+    out += (f'<g class="comet">'
+            f'<line x1="0" y1="0" x2="72" y2="20" stroke="url(#comet-grad)" stroke-width="1.4" stroke-linecap="round"/>'
+            f'<circle cx="72" cy="20" r="1.8" fill="{WHITE}"/>'
+            f'</g>')
     return out + '</g>'
 
 
@@ -219,25 +230,30 @@ def svg(height, body, title, description):
 <desc id="desc">{escape(description)}</desc>
 <defs>
   <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{BLUE}"/><stop offset=".5" stop-color="{INDIGO}"/><stop offset="1" stop-color="{GOLD}"/></linearGradient>
+  <linearGradient id="comet-grad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{BLUE}" stop-opacity="0"/><stop offset="1" stop-color="{WHITE}" stop-opacity=".85"/></linearGradient>
   <radialGradient id="nebula"><stop stop-color="#1d2d50" stop-opacity=".24"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></radialGradient>
   <clipPath id="bounds"><rect x="1" y="1" width="1198" height="{height - 2}" rx="18"/></clipPath>
 </defs>
 <style>
-  .float{{animation:float 7.5s ease-in-out infinite}}
-  .pulse{{animation:pulse 4s ease-in-out infinite}}
-  .twinkle{{animation:twinkle 5.5s ease-in-out infinite}}
-  .flow{{stroke-dasharray:4 9;animation:flow 16s linear infinite}}
-  .orbit-cw{{transform-box:fill-box;transform-origin:center;animation:spin-cw 34s linear infinite}}
-  .orbit-ccw{{transform-box:fill-box;transform-origin:center;animation:spin-ccw 28s linear infinite}}
-  .blink{{animation:blink 1.5s step-end infinite}}
+  .float{{animation:float 6.5s ease-in-out infinite}}
+  .pulse{{animation:pulse 3.2s ease-in-out infinite}}
+  .twinkle{{animation:twinkle 4.5s ease-in-out infinite}}
+  .flow{{stroke-dasharray:4 9;animation:flow 9s linear infinite}}
+  .orbit-cw{{transform-box:fill-box;transform-origin:center;animation:spin-cw 20s linear infinite}}
+  .orbit-ccw{{transform-box:fill-box;transform-origin:center;animation:spin-ccw 16s linear infinite}}
+  .radar-ping{{transform-box:fill-box;transform-origin:center;animation:radar-ping 2.8s cubic-bezier(0,.2,.8,1) infinite}}
+  .comet{{opacity:0;animation:comet 11s ease-in-out infinite}}
+  .blink{{animation:blink 1.1s step-end infinite}}
   @keyframes float{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-5px)}}}}
-  @keyframes pulse{{0%,100%{{opacity:.4}}50%{{opacity:1}}}}
-  @keyframes twinkle{{0%,100%{{opacity:.12}}50%{{opacity:.42}}}}
+  @keyframes pulse{{0%,100%{{opacity:.38}}50%{{opacity:1}}}}
+  @keyframes twinkle{{0%,100%{{opacity:.12}}50%{{opacity:.52}}}}
   @keyframes flow{{to{{stroke-dashoffset:-156}}}}
   @keyframes spin-cw{{to{{transform:rotate(360deg)}}}}
   @keyframes spin-ccw{{to{{transform:rotate(-360deg)}}}}
+  @keyframes radar-ping{{0%{{transform:scale(.6);opacity:.8}}75%,100%{{transform:scale(3.1);opacity:0}}}}
+  @keyframes comet{{0%,78%{{opacity:0;transform:translate(160px,22px)}}82%{{opacity:.65}}91%{{opacity:.55}}96%,100%{{opacity:0;transform:translate(1060px,250px)}}}}
   @keyframes blink{{50%{{opacity:0}}}}
-  @media (prefers-reduced-motion:reduce){{.float,.pulse,.twinkle,.flow,.orbit-cw,.orbit-ccw,.blink{{animation:none}}}}
+  @media (prefers-reduced-motion:reduce){{.float,.pulse,.twinkle,.flow,.orbit-cw,.orbit-ccw,.radar-ping,.comet,.blink{{animation:none}}.comet{{display:none}}}}
 </style>
 <g clip-path="url(#bounds)">
 <rect width="1200" height="{height}" fill="{BG}"/>

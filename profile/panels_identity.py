@@ -323,79 +323,91 @@ def _ascii_avatar(avatar):
 
 
 def _ascii_identity_block(x, y, ascii_name, data):
-    """Render profile name, role, and bio inside a crisp Unicode ASCII terminal box."""
-    role_ascii = escape(data["role"].upper())
+    """Render profile name, role, and bio inside a crisp ASCII spec box with typing animation."""
+    role_raw = data["role"].upper()
+    if len(role_raw) > 54:
+        role_raw = role_raw[:51].rstrip() + "..."
     bio_raw = data["bio"]
-    if len(bio_raw) > 54:
-        bio_raw = bio_raw[:51].rstrip() + "..."
-    bio_text = escape(bio_raw)
-    name_safe = escape(data["name"])
-    ascii_safe = escape(ascii_name)
-    right_x = 1148
-    font_size = 13.2
+    if len(bio_raw) > 60:
+        bio_raw = bio_raw[:57].rstrip() + "..."
+    name_display = f'{ascii_name} // {data["name"]}'
+
     mono_family = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+    font_size = 13.0
+    box_x, box_y, box_w, box_h = x + 2, y - 8, 640, 124
+    val_x = x + 104
+    border = "#283a5e"
 
-    def _row(row_y, content):
-        return (f'<text x="{x}" y="{row_y}" font-size="{font_size}" font-weight="500" '
-                f'text-anchor="start" font-family="{mono_family}" xml:space="preserve">{content}</text>')
+    w1 = min(526, round(len(name_display) * 8.0) + 18)
+    w2 = min(526, round(len(role_raw) * 8.0) + 18)
+    w3 = min(526, round(len(bio_raw) * 8.0) + 28)
 
-    border = "#2c3e66"
-    out = '<g aria-hidden="true">'
-    # Top ASCII box border with solid dark knock-out behind label for universal font alignment
-    out += f'<line x1="{x + 10}" y1="{y - 4.2}" x2="{right_x - 10}" y2="{y - 4.2}" stroke="{border}" stroke-width="1.25"/>'
-    out += f'<rect x="{x + 20}" y="{y - 14}" width="218" height="20" fill="#080c18"/>'
-    out += _row(
-        y,
-        f'<tspan fill="{border}">┌─</tspan>'
-        f'<tspan fill="{MUTED}"> [ IDENTITY // ASCII SPEC ] </tspan>',
-    )
-    out += (f'<text x="{right_x}" y="{y}" font-size="{font_size}" font-weight="500" '
-            f'text-anchor="end" fill="{border}" font-family="{mono_family}">┐</text>')
+    out = f'''<defs>
+<clipPath id="spec-clip-1"><rect x="{val_x}" y="{y + 12}" width="{w1}" height="24" class="spec-type-1"/></clipPath>
+<clipPath id="spec-clip-2"><rect x="{val_x}" y="{y + 41}" width="{w2}" height="24" class="spec-type-2"/></clipPath>
+<clipPath id="spec-clip-3"><rect x="{val_x}" y="{y + 70}" width="{w3}" height="24" class="spec-type-3"/></clipPath>
+</defs>
+<style>
+.spec-p1{{animation:spec-p1 12s linear infinite}}
+.spec-p2{{animation:spec-p2 12s linear infinite}}
+.spec-p3{{animation:spec-p3 12s linear infinite}}
+.spec-type-1{{transform-origin:{val_x}px {y + 12}px;animation:spec-type-1 12s steps({max(len(name_display), 1)},end) infinite}}
+.spec-type-2{{transform-origin:{val_x}px {y + 41}px;animation:spec-type-2 12s steps({max(len(role_raw), 1)},end) infinite}}
+.spec-type-3{{transform-origin:{val_x}px {y + 70}px;animation:spec-type-3 12s steps({max(len(bio_raw), 1)},end) infinite}}
+.spec-caret-1{{animation:spec-caret-1 12s steps({max(len(name_display), 1)},end) infinite}}
+.spec-caret-2{{animation:spec-caret-2 12s steps({max(len(role_raw), 1)},end) infinite}}
+.spec-caret-3{{animation:spec-caret-3 12s steps({max(len(bio_raw), 1)},end) infinite}}
+@keyframes spec-p1{{0%,34%{{opacity:0}}36%,95%{{opacity:1}}100%{{opacity:0}}}}
+@keyframes spec-p2{{0%,48%{{opacity:0}}50%,95%{{opacity:1}}100%{{opacity:0}}}}
+@keyframes spec-p3{{0%,62%{{opacity:0}}64%,95%{{opacity:1}}100%{{opacity:0}}}}
+@keyframes spec-type-1{{0%,36%{{transform:scaleX(0)}}48%,95%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+@keyframes spec-type-2{{0%,50%{{transform:scaleX(0)}}62%,95%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+@keyframes spec-type-3{{0%,64%{{transform:scaleX(0)}}79%,95%{{transform:scaleX(1)}}100%{{transform:scaleX(0)}}}}
+@keyframes spec-caret-1{{0%,35.9%{{opacity:0;transform:translateX(0)}}36%{{opacity:1;transform:translateX(0)}}48%{{opacity:1;transform:translateX({w1 - 14}px)}}49%,100%{{opacity:0;transform:translateX({w1 - 14}px)}}}}
+@keyframes spec-caret-2{{0%,49.9%{{opacity:0;transform:translateX(0)}}50%{{opacity:1;transform:translateX(0)}}62%{{opacity:1;transform:translateX({w2 - 14}px)}}63%,100%{{opacity:0;transform:translateX({w2 - 14}px)}}}}
+@keyframes spec-caret-3{{0%,63.9%{{opacity:0;transform:translateX(0)}}64%{{opacity:1;transform:translateX(0)}}79%{{opacity:1;transform:translateX({w3 - 24}px)}}80%,100%{{opacity:0;transform:translateX({w3 - 24}px)}}}}
+@media(prefers-reduced-motion:reduce){{.spec-p1,.spec-p2,.spec-p3,.spec-type-1,.spec-type-2,.spec-type-3,.spec-caret-1,.spec-caret-2,.spec-caret-3{{animation:none}}.spec-p1,.spec-p2,.spec-p3{{opacity:1}}.spec-type-1,.spec-type-2,.spec-type-3{{transform:scaleX(1)}}.spec-caret-1,.spec-caret-2,.spec-caret-3{{display:none}}}}
+</style>'''
+
+    out += '<g aria-hidden="true">'
+    # Crisp geometric frame with dark knock-outs for top-left & bottom-right ASCII badges
+    out += f'<rect x="{box_x}" y="{box_y}" width="{box_w}" height="{box_h}" rx="6" fill="#060912" stroke="{border}" stroke-width="1.2"/>'
+    out += f'<rect x="{box_x + 14}" y="{box_y - 10}" width="218" height="20" fill="#080c18"/>'
+    out += (f'<text x="{box_x + 22}" y="{box_y + 4}" fill="{MUTED}" font-size="11.5" font-weight="600" '
+            f'font-family="{mono_family}" letter-spacing="1.2">[ IDENTITY // ASCII SPEC ]</text>')
+    out += f'<rect x="{box_x + box_w - 238}" y="{box_y + box_h - 10}" width="224" height="20" fill="#080c18"/>'
+    out += (f'<text x="{box_x + box_w - 22}" y="{box_y + box_h + 4}" fill="{DIM}" font-size="11" font-weight="600" '
+            f'text-anchor="end" font-family="{mono_family}" letter-spacing="1">[ CRAFT · OPEN SOURCE · MIT ]</text>')
 
     # Row 1: NAME
-    out += _row(
-        y + 29,
-        f'<tspan fill="{border}">│</tspan>  '
-        f'<tspan fill="{EMERALD}" font-weight="700">&gt; NAME</tspan>'
-        f'<tspan fill="{DIM}"> :: </tspan>'
-        f'<tspan fill="{WHITE}" font-weight="700">{ascii_safe}</tspan>'
-        f'<tspan fill="{DIM}">  //  </tspan>'
-        f'<tspan fill="{MUTED}">{name_safe}</tspan>',
-    )
-    out += (f'<text x="{right_x}" y="{y + 29}" font-size="{font_size}" font-weight="500" '
-            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+    out += (f'<g class="spec-p1"><text x="{x + 18}" y="{y + 28}" font-size="{font_size}" font-weight="700" '
+            f'font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="{EMERALD}">&gt; NAME</tspan><tspan fill="{DIM}" font-weight="500"> ::</tspan></text></g>')
+    out += (f'<g clip-path="url(#spec-clip-1)"><text x="{val_x}" y="{y + 28}" font-size="{font_size}" font-weight="500" '
+            f'font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="{WHITE}" font-weight="700">{escape(ascii_name)}</tspan>'
+            f'<tspan fill="{DIM}"> // </tspan>'
+            f'<tspan fill="{MUTED}">{escape(data["name"])}</tspan></text></g>')
+    out += f'<rect x="{val_x}" y="{y + 15}" width="7.5" height="15" rx="1" fill="{EMERALD}" class="spec-caret-1"/>'
 
     # Row 2: ROLE
-    out += _row(
-        y + 56,
-        f'<tspan fill="{border}">│</tspan>  '
-        f'<tspan fill="{BLUE}" font-weight="700">&gt; ROLE</tspan>'
-        f'<tspan fill="{DIM}"> :: </tspan>'
-        f'<tspan fill="{BLUE}">{role_ascii}</tspan>',
-    )
-    out += (f'<text x="{right_x}" y="{y + 56}" font-size="{font_size}" font-weight="500" '
-            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+    out += (f'<g class="spec-p2"><text x="{x + 18}" y="{y + 57}" font-size="{font_size}" font-weight="700" '
+            f'font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="{BLUE}">&gt; ROLE</tspan><tspan fill="{DIM}" font-weight="500"> ::</tspan></text></g>')
+    out += (f'<g clip-path="url(#spec-clip-2)"><text x="{val_x}" y="{y + 57}" font-size="{font_size}" font-weight="500" '
+            f'fill="{BLUE}" font-family="{mono_family}">{escape(role_raw)}</text></g>')
+    out += f'<rect x="{val_x}" y="{y + 44}" width="7.5" height="15" rx="1" fill="{BLUE}" class="spec-caret-2"/>'
 
-    # Row 3: BIO + blinking ASCII block cursor
-    out += _row(
-        y + 83,
-        f'<tspan fill="{border}">│</tspan>  '
-        f'<tspan fill="{GOLD}" font-weight="700">&gt; BIO </tspan>'
-        f'<tspan fill="{DIM}"> :: </tspan>'
-        f'<tspan fill="#a8b5cc">{bio_text}</tspan> '
-        f'<tspan fill="{EMERALD}" class="blink">█</tspan>',
-    )
-    out += (f'<text x="{right_x}" y="{y + 83}" font-size="{font_size}" font-weight="500" '
-            f'text-anchor="end" fill="{border}" font-family="{mono_family}">│</text>')
+    # Row 3: BIO + blinking cursor right at the end of bio text
+    out += (f'<g class="spec-p3"><text x="{x + 18}" y="{y + 86}" font-size="{font_size}" font-weight="700" '
+            f'font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="{GOLD}">&gt; BIO </tspan><tspan fill="{DIM}" font-weight="500"> ::</tspan></text></g>')
+    out += (f'<g clip-path="url(#spec-clip-3)"><text x="{val_x}" y="{y + 86}" font-size="{font_size}" font-weight="500" '
+            f'font-family="{mono_family}" xml:space="preserve">'
+            f'<tspan fill="#c0cce0">{escape(bio_raw)}</tspan> '
+            f'<tspan fill="{EMERALD}" class="blink">█</tspan></text></g>')
+    out += f'<rect x="{val_x}" y="{y + 73}" width="7.5" height="15" rx="1" fill="{EMERALD}" class="spec-caret-3"/>'
 
-    # Bottom ASCII box border
-    out += f'<line x1="{x + 10}" y1="{y + 107.8}" x2="{right_x - 10}" y2="{y + 107.8}" stroke="{border}" stroke-width="1.25"/>'
-    out += f'<rect x="{right_x - 252}" y="{y + 98}" width="234" height="20" fill="#080c18"/>'
-    out += _row(y + 112, f'<tspan fill="{border}">└─</tspan>')
-    out += (f'<text x="{right_x}" y="{y + 112}" font-size="{font_size}" font-weight="500" '
-            f'text-anchor="end" font-family="{mono_family}">'
-            f'<tspan fill="{DIM}"> [ CRAFT · OPEN SOURCE · MIT ] </tspan>'
-            f'<tspan fill="{border}">─┘</tspan></text>')
     return out + '</g>'
 
 
@@ -576,16 +588,59 @@ def stack(data):
 
 
 def social(data):
-    body = '<g aria-hidden="true">'
-    body += f'<g transform="translate(600 182)"><circle r="154" fill="none" stroke="{LINE}" stroke-dasharray="14 14" class="orbit-cw"/></g>'
-    body += f'<g transform="translate(600 182)"><circle r="222" fill="none" stroke="{LINE}" stroke-opacity=".65" stroke-dasharray="6 16" class="orbit-ccw"/></g>'
+    body = f'''<defs>
+<clipPath id="social-btn-clip"><rect x="382" y="178" width="436" height="66" rx="33"/></clipPath>
+<linearGradient id="social-sheen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#edf4ff" stop-opacity="0"/><stop offset=".5" stop-color="#edf4ff" stop-opacity=".16"/><stop offset="1" stop-color="#edf4ff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+.cta-trace{{stroke-dasharray:120 840;animation:cta-trace 5.2s linear infinite}}
+.cta-sheen{{animation:cta-sheen 4.8s ease-in-out infinite}}
+@keyframes cta-trace{{from{{stroke-dashoffset:960}}to{{stroke-dashoffset:0}}}}
+@keyframes cta-sheen{{0%,48%{{transform:translateX(-160px);opacity:0}}60%{{opacity:1}}80%{{opacity:1}}100%{{transform:translateX(560px);opacity:0}}}}
+@media(prefers-reduced-motion:reduce){{.cta-trace,.cta-sheen{{animation:none}}.cta-sheen{{display:none}}}}
+</style>'''
+    body += '<g aria-hidden="true">'
+    # Three visible concentric orbital paths with bright orbiting moons
+    body += (f'<g transform="translate(600 202)">'
+             f'<g class="orbit-cw">'
+             f'<circle r="146" fill="none" stroke="#243356" stroke-dasharray="14 14" stroke-width="1.2"/>'
+             f'<circle cx="146" cy="0" r="3" fill="{BLUE}"/>'
+             f'<circle cx="146" cy="0" r="7" fill="{BLUE}" opacity=".2"/>'
+             f'</g>'
+             f'<g class="orbit-ccw">'
+             f'<circle r="214" fill="none" stroke="#1e2b4a" stroke-dasharray="8 16" stroke-width="1.15"/>'
+             f'<circle cx="-214" cy="0" r="3" fill="{GOLD}"/>'
+             f'<circle cx="-214" cy="0" r="7" fill="{GOLD}" opacity=".22"/>'
+             f'<circle cx="0" cy="214" r="2.4" fill="{EMERALD}"/>'
+             f'</g>'
+             f'<g class="orbit-cw" style="animation-duration:30s">'
+             f'<circle r="292" fill="none" stroke="#18233d" stroke-dasharray="5 18"/>'
+             f'<circle cx="0" cy="-292" r="2.6" fill="{INDIGO}"/>'
+             f'</g>'
+             f'</g>')
+    # Horizontal incoming dotted telemetry streams converging on the CTA capsule
+    body += f'<path d="M96 211H362" fill="none" stroke="#223152" stroke-width="1.3" class="flow"/>'
+    body += f'<path d="M1104 211H838" fill="none" stroke="#223152" stroke-width="1.3" class="flow"/>'
+    body += f'<circle r="2.2" fill="{GOLD}" opacity=".85"><animateMotion dur="3.6s" repeatCount="indefinite" path="M96 211H362"/></circle>'
+    body += f'<circle r="2.2" fill="{BLUE}" opacity=".85"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M1104 211H838"/></circle>'
     body += '</g>'
+
     body += text(600, 52, "KEEP THE SIGNAL MOVING", 12, MUTED, 600, "middle", mono=True, extra='letter-spacing="3.2"')
     body += text(600, 106, "Make something worth noticing", 33, WHITE, 600, "middle", mono=True)
     body += text(600, 144, "Thoughtful collaboration · Ambitious products · Useful open source", 14, MUTED, 400, "middle", mono=True)
-    body += rect(382, 178, 436, 66, PANEL, BLUE, 33, 'stroke-opacity=".65" stroke-width="1.3"')
+
+    # Floating CTA pill with circulating border light beam, glass sheen sweep & sonar status dot
+    body += '<g class="float">'
+    body += rect(382, 178, 436, 66, PANEL, "#253558", 33, 'stroke-width="1.3"')
+    body += rect(382, 178, 436, 66, "none", "url(#accent)", 33, 'stroke-width="1.8" class="cta-trace"')
+    body += ('<g clip-path="url(#social-btn-clip)" aria-hidden="true">'
+             '<polygon points="360,178 450,178 415,244 325,244" fill="url(#social-sheen)" class="cta-sheen"/>'
+             '</g>')
+    body += f'<circle cx="420" cy="211" r="4" fill="none" stroke="{EMERALD}" stroke-width="1.3" class="radar-ping"/>'
     body += f'<circle cx="420" cy="211" r="4" fill="{EMERALD}" class="pulse"/>'
     body += text(612, 218, f'github.com/{data["username"]}', 20, WHITE, 600, "middle", mono=True)
+    body += '</g>'
+
     body += f'<circle cx="342" cy="211" r="3" fill="{GOLD}" class="pulse"/>'
     body += f'<circle cx="858" cy="211" r="3" fill="{BLUE}" class="pulse"/>'
     body += text(600, 290, f'{data["name"]} · @{data["username"]}', 12.5, MUTED, 400, "middle", mono=True)
@@ -736,7 +791,7 @@ def terminal(data):
   </g>
   {focus_chips}
   <g class="term-out term-tag">
-    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="{mono_family}"># Thoughtful collaboration, ambitious products, and useful open source.</text>
+    <text x="34" y="216" fill="#6e7d96" font-size="13.5" font-family="{mono_family}"># From Python automation &amp; AI terminals to TypeScript web apps and on-chain dApps.</text>
   </g>
 
   <g class="term-out term-p2">

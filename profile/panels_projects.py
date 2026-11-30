@@ -60,9 +60,13 @@ def _constellation(projects):
         # while the outer dashed orbit ring spins and inner aura gently pulses
         body += (
             f'<g transform="translate({hub_x} {hub_y})">'
-            f'<circle r="94" fill="none" stroke="{hub_color}" stroke-opacity=".36" '
-            f'stroke-width="1.25" stroke-dasharray="18 13" class="orbit-cw"/>'
-            f'<circle r="83" fill="none" stroke="{hub_color}" stroke-opacity=".14" '
+            f'<g class="orbit-cw">'
+            f'<circle r="94" fill="none" stroke="{hub_color}" stroke-opacity=".4" '
+            f'stroke-width="1.25" stroke-dasharray="18 13"/>'
+            f'<circle cx="94" cy="0" r="3.2" fill="{hub_color}"/>'
+            f'<circle cx="94" cy="0" r="7" fill="{hub_color}" opacity=".22"/>'
+            f'</g>'
+            f'<circle r="83" fill="none" stroke="{hub_color}" stroke-opacity=".18" '
             f'stroke-width="1" class="pulse"/>'
             f'</g>'
             f'<circle cx="{hub_x}" cy="{hub_y}" r="76" fill="{hub_color}" fill-opacity=".19" '

@@ -3,31 +3,46 @@
 <desc id="desc">Contact: https://github.com/deno4908. The surrounding README image links to this GitHub profile.</desc>
 <defs>
   <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58a6ff"/><stop offset=".5" stop-color="#6878c6"/><stop offset="1" stop-color="#f1e05a"/></linearGradient>
+  <linearGradient id="comet-grad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#58a6ff" stop-opacity="0"/><stop offset="1" stop-color="#edf4ff" stop-opacity=".85"/></linearGradient>
   <radialGradient id="nebula"><stop stop-color="#1d2d50" stop-opacity=".24"/><stop offset="1" stop-color="#080c18" stop-opacity="0"/></radialGradient>
   <clipPath id="bounds"><rect x="1" y="1" width="1198" height="326" rx="18"/></clipPath>
 </defs>
 <style>
-  .float{animation:float 7.5s ease-in-out infinite}
-  .pulse{animation:pulse 4s ease-in-out infinite}
-  .twinkle{animation:twinkle 5.5s ease-in-out infinite}
-  .flow{stroke-dasharray:4 9;animation:flow 16s linear infinite}
-  .orbit-cw{transform-box:fill-box;transform-origin:center;animation:spin-cw 34s linear infinite}
-  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:spin-ccw 28s linear infinite}
-  .blink{animation:blink 1.5s step-end infinite}
+  .float{animation:float 6.5s ease-in-out infinite}
+  .pulse{animation:pulse 3.2s ease-in-out infinite}
+  .twinkle{animation:twinkle 4.5s ease-in-out infinite}
+  .flow{stroke-dasharray:4 9;animation:flow 9s linear infinite}
+  .orbit-cw{transform-box:fill-box;transform-origin:center;animation:spin-cw 20s linear infinite}
+  .orbit-ccw{transform-box:fill-box;transform-origin:center;animation:spin-ccw 16s linear infinite}
+  .radar-ping{transform-box:fill-box;transform-origin:center;animation:radar-ping 2.8s cubic-bezier(0,.2,.8,1) infinite}
+  .comet{opacity:0;animation:comet 11s ease-in-out infinite}
+  .blink{animation:blink 1.1s step-end infinite}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-  @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.42}}
+  @keyframes pulse{0%,100%{opacity:.38}50%{opacity:1}}
+  @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.52}}
   @keyframes flow{to{stroke-dashoffset:-156}}
   @keyframes spin-cw{to{transform:rotate(360deg)}}
   @keyframes spin-ccw{to{transform:rotate(-360deg)}}
+  @keyframes radar-ping{0%{transform:scale(.6);opacity:.8}75%,100%{transform:scale(3.1);opacity:0}}
+  @keyframes comet{0%,78%{opacity:0;transform:translate(160px,22px)}82%{opacity:.65}91%{opacity:.55}96%,100%{opacity:0;transform:translate(1060px,250px)}}
   @keyframes blink{50%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.float,.pulse,.twinkle,.flow,.orbit-cw,.orbit-ccw,.blink{animation:none}}
+  @media (prefers-reduced-motion:reduce){.float,.pulse,.twinkle,.flow,.orbit-cw,.orbit-ccw,.radar-ping,.comet,.blink{animation:none}.comet{display:none}}
 </style>
 <g clip-path="url(#bounds)">
 <rect width="1200" height="328" fill="#080c18"/>
 <ellipse cx="600" cy="180" rx="520" ry="157" fill="url(#nebula)"/>
-<g aria-hidden="true"><circle cx="78" cy="34" r="1.0" fill="#6e7d96" opacity="0.24" class="twinkle" style="animation-delay:-0s"/><circle cx="214" cy="62" r="1.2" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-1.4s"/><circle cx="388" cy="28" r="0.9" fill="#6e7d96" opacity="0.28" class="twinkle" style="animation-delay:-2.7s"/><circle cx="532" cy="54" r="1.1" fill="#6e7d96" opacity="0.2" class="twinkle" style="animation-delay:-0.8s"/><circle cx="718" cy="36" r="1.3" fill="#6e7d96" opacity="0.26" class="twinkle" style="animation-delay:-3.1s"/><circle cx="894" cy="66" r="0.9" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-1.9s"/><circle cx="1068" cy="32" r="1.1" fill="#6e7d96" opacity="0.25" class="twinkle" style="animation-delay:-4.0s"/><circle cx="1142" cy="88" r="1.0" fill="#6e7d96" opacity="0.2" class="twinkle" style="animation-delay:-2.2s"/><circle cx="96" cy="196" r="1.1" fill="#6e7d96" opacity="0.22" class="twinkle" style="animation-delay:-3.5s"/><circle cx="342" cy="168" r="0.9" fill="#6e7d96" opacity="0.16" class="twinkle" style="animation-delay:-1.1s"/><circle cx="664" cy="148" r="1.0" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-2.9s"/><circle cx="1118" cy="224" r="1.2" fill="#6e7d96" opacity="0.22" class="twinkle" style="animation-delay:-0.5s"/></g>
-<g aria-hidden="true"><g transform="translate(600 182)"><circle r="154" fill="none" stroke="#19233c" stroke-dasharray="14 14" class="orbit-cw"/></g><g transform="translate(600 182)"><circle r="222" fill="none" stroke="#19233c" stroke-opacity=".65" stroke-dasharray="6 16" class="orbit-ccw"/></g></g><text x="600" y="52" fill="#6e7d96" font-size="12" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="3.2">KEEP THE SIGNAL MOVING</text><text x="600" y="106" fill="#edf4ff" font-size="33" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Make something worth noticing</text><text x="600" y="144" fill="#6e7d96" font-size="14" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Thoughtful collaboration · Ambitious products · Useful open source</text><rect x="382" y="178" width="436" height="66" rx="33" fill="#0c1222" stroke="#58a6ff" stroke-opacity=".65" stroke-width="1.3"/><circle cx="420" cy="211" r="4" fill="#3fb950" class="pulse"/><text x="612" y="218" fill="#edf4ff" font-size="20" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >github.com/deno4908</text><circle cx="342" cy="211" r="3" fill="#f1e05a" class="pulse"/><circle cx="858" cy="211" r="3" fill="#58a6ff" class="pulse"/><text x="600" y="290" fill="#6e7d96" font-size="12.5" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Nguyễn Văn Vinh · @deno4908</text>
+<g aria-hidden="true"><circle cx="78" cy="34" r="1.0" fill="#6e7d96" opacity="0.24" class="twinkle" style="animation-delay:-0s"/><circle cx="214" cy="62" r="1.2" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-1.4s"/><circle cx="388" cy="28" r="0.9" fill="#6e7d96" opacity="0.28" class="twinkle" style="animation-delay:-2.7s"/><circle cx="532" cy="54" r="1.1" fill="#6e7d96" opacity="0.2" class="twinkle" style="animation-delay:-0.8s"/><circle cx="718" cy="36" r="1.3" fill="#6e7d96" opacity="0.26" class="twinkle" style="animation-delay:-3.1s"/><circle cx="894" cy="66" r="0.9" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-1.9s"/><circle cx="1068" cy="32" r="1.1" fill="#6e7d96" opacity="0.25" class="twinkle" style="animation-delay:-4.0s"/><circle cx="1142" cy="88" r="1.0" fill="#6e7d96" opacity="0.2" class="twinkle" style="animation-delay:-2.2s"/><circle cx="96" cy="196" r="1.1" fill="#6e7d96" opacity="0.22" class="twinkle" style="animation-delay:-3.5s"/><circle cx="342" cy="168" r="0.9" fill="#6e7d96" opacity="0.16" class="twinkle" style="animation-delay:-1.1s"/><circle cx="664" cy="148" r="1.0" fill="#6e7d96" opacity="0.18" class="twinkle" style="animation-delay:-2.9s"/><circle cx="1118" cy="224" r="1.2" fill="#6e7d96" opacity="0.22" class="twinkle" style="animation-delay:-0.5s"/><g class="comet"><line x1="0" y1="0" x2="72" y2="20" stroke="url(#comet-grad)" stroke-width="1.4" stroke-linecap="round"/><circle cx="72" cy="20" r="1.8" fill="#edf4ff"/></g></g>
+<defs>
+<clipPath id="social-btn-clip"><rect x="382" y="178" width="436" height="66" rx="33"/></clipPath>
+<linearGradient id="social-sheen" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#edf4ff" stop-opacity="0"/><stop offset=".5" stop-color="#edf4ff" stop-opacity=".16"/><stop offset="1" stop-color="#edf4ff" stop-opacity="0"/></linearGradient>
+</defs>
+<style>
+.cta-trace{stroke-dasharray:120 840;animation:cta-trace 5.2s linear infinite}
+.cta-sheen{animation:cta-sheen 4.8s ease-in-out infinite}
+@keyframes cta-trace{from{stroke-dashoffset:960}to{stroke-dashoffset:0}}
+@keyframes cta-sheen{0%,48%{transform:translateX(-160px);opacity:0}60%{opacity:1}80%{opacity:1}100%{transform:translateX(560px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cta-trace,.cta-sheen{animation:none}.cta-sheen{display:none}}
+</style><g aria-hidden="true"><g transform="translate(600 202)"><g class="orbit-cw"><circle r="146" fill="none" stroke="#243356" stroke-dasharray="14 14" stroke-width="1.2"/><circle cx="146" cy="0" r="3" fill="#58a6ff"/><circle cx="146" cy="0" r="7" fill="#58a6ff" opacity=".2"/></g><g class="orbit-ccw"><circle r="214" fill="none" stroke="#1e2b4a" stroke-dasharray="8 16" stroke-width="1.15"/><circle cx="-214" cy="0" r="3" fill="#f1e05a"/><circle cx="-214" cy="0" r="7" fill="#f1e05a" opacity=".22"/><circle cx="0" cy="214" r="2.4" fill="#3fb950"/></g><g class="orbit-cw" style="animation-duration:30s"><circle r="292" fill="none" stroke="#18233d" stroke-dasharray="5 18"/><circle cx="0" cy="-292" r="2.6" fill="#6878c6"/></g></g><path d="M96 211H362" fill="none" stroke="#223152" stroke-width="1.3" class="flow"/><path d="M1104 211H838" fill="none" stroke="#223152" stroke-width="1.3" class="flow"/><circle r="2.2" fill="#f1e05a" opacity=".85"><animateMotion dur="3.6s" repeatCount="indefinite" path="M96 211H362"/></circle><circle r="2.2" fill="#58a6ff" opacity=".85"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite" path="M1104 211H838"/></circle></g><text x="600" y="52" fill="#6e7d96" font-size="12" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="3.2">KEEP THE SIGNAL MOVING</text><text x="600" y="106" fill="#edf4ff" font-size="33" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Make something worth noticing</text><text x="600" y="144" fill="#6e7d96" font-size="14" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Thoughtful collaboration · Ambitious products · Useful open source</text><g class="float"><rect x="382" y="178" width="436" height="66" rx="33" fill="#0c1222" stroke="#253558" stroke-width="1.3"/><rect x="382" y="178" width="436" height="66" rx="33" fill="none" stroke="url(#accent)" stroke-width="1.8" class="cta-trace"/><g clip-path="url(#social-btn-clip)" aria-hidden="true"><polygon points="360,178 450,178 415,244 325,244" fill="url(#social-sheen)" class="cta-sheen"/></g><circle cx="420" cy="211" r="4" fill="none" stroke="#3fb950" stroke-width="1.3" class="radar-ping"/><circle cx="420" cy="211" r="4" fill="#3fb950" class="pulse"/><text x="612" y="218" fill="#edf4ff" font-size="20" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >github.com/deno4908</text></g><circle cx="342" cy="211" r="3" fill="#f1e05a" class="pulse"/><circle cx="858" cy="211" r="3" fill="#58a6ff" class="pulse"/><text x="600" y="290" fill="#6e7d96" font-size="12.5" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" >Nguyễn Văn Vinh · @deno4908</text>
 </g>
 <rect x="1" y="1" width="1198" height="326" rx="18" fill="none" stroke="#19233c" stroke-width="1.2"/>
 </svg>
