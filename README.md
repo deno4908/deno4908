@@ -35,8 +35,6 @@
 
 <img src="./assets/profile/projects.svg" width="100%" alt="Project constellation: KEYNEST, GOLIKE_TOOL, Mediafire_TOOL, agl-launcher-updates">
 
-<img src="./assets/profile/timeline.svg" width="100%" alt="Selected projects in display order; no release dates implied">
-
 <table width="100%">
   <tr>
     <td width="25%" valign="top">
