@@ -1,9 +1,11 @@
 <div align="center">
   <p><sub>AURORA PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
-  <img src="./assets/profile/hero.svg" width="100%" alt="Nguyễn Văn Vinh animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name">
+  <p><a href="https://github.com/deno4908"><img src="https://avatars.githubusercontent.com/u/154745352?u=74ca739d701c0f695686da040482871d1e420104&amp;v=4" width="112" height="112" alt="GitHub avatar of @deno4908"></a></p>
+  <h1>Nguyễn Văn Vinh</h1>
   <p><strong>Frontend &amp; full-stack development</strong> · Vietnam · the public internet</p>
   <p>Building useful things and sharing the work in public.</p>
   <p><a href="https://github.com/deno4908">GitHub</a> · <a href="https://github.com/deno4908?tab=repositories">Explore repositories</a></p>
+  <p><sub>Waiting for the first automatic GitHub refresh · <a href="https://github.com/deno4908/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
 </div>
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
@@ -18,9 +20,9 @@
       <p><sub>Thoughtful collaboration, ambitious products, and useful open source.</sub></p>
     </td>
     <td width="38%" valign="top">
-      <p><code>PROFILE SNAPSHOT</code></p>
-      <p><strong>14</strong> repos<br><strong>28</strong> stars<br><strong>245</strong> contributions<br><strong>20</strong> followers</p>
-      <p><sub>Values from the supplied profile snapshot.</sub></p>
+      <p><code>GITHUB SIGNAL</code></p>
+      <p><strong>—</strong> repos<br><strong>—</strong> stars<br><strong>—</strong> contributions<br><strong>—</strong> followers</p>
+      <p><sub>Waiting for the first automatic GitHub refresh</sub></p>
     </td>
   </tr>
 </table>
@@ -54,22 +56,22 @@
     <td width="25%" valign="top">
       <p><strong><a href="https://github.com/deno4908/KEYNEST">KEYNEST</a></strong></p>
       <p>A selected project from this public body of work.</p>
-      <p><sub>JavaScript · ⭐ 0</sub></p>
+      <p><sub>JavaScript · ⭐ —</sub></p>
     </td>
     <td width="25%" valign="top">
       <p><strong><a href="https://github.com/deno4908/GOLIKE_TOOL">GOLIKE_TOOL</a></strong></p>
       <p>TOOL AUTO GOLIKE BY DENO</p>
-      <p><sub>Python · ⭐ 12</sub></p>
+      <p><sub>Python · ⭐ —</sub></p>
     </td>
     <td width="25%" valign="top">
       <p><strong><a href="https://github.com/deno4908/Mediafire_TOOL">Mediafire_TOOL</a></strong></p>
       <p>TOOL Reg ACC mediafire và thêm mã mời</p>
-      <p><sub>Python · ⭐ 5</sub></p>
+      <p><sub>Python · ⭐ —</sub></p>
     </td>
     <td width="25%" valign="top">
       <p><strong><a href="https://github.com/deno4908/agl-launcher-updates">agl-launcher-updates</a></strong></p>
       <p>A selected project from this public body of work.</p>
-      <p><sub>Open source · ⭐ 3</sub></p>
+      <p><sub>Open source · ⭐ —</sub></p>
     </td>
   </tr>
 </table>
@@ -78,15 +80,15 @@
 
 <h2>Momentum, made visible</h2>
 
-<img src="./assets/profile/stats.svg" width="100%" alt="Profile snapshot: 14 repositories, 28 stars, 245 contributions and 20 followers">
+<img src="./assets/profile/stats.svg" width="100%" alt="GitHub repositories, stars, contributions and followers; automatically refreshed">
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
 <h2>The trail behind the work</h2>
 
-<img src="./assets/profile/heatmap.svg" width="100%" alt="Illustrative activity energy field, not a calendar of actual daily contributions">
+<img src="./assets/profile/heatmap.svg" width="100%" alt="GitHub contribution calendar from actual dated contributions">
 
-<p align="center"><sub>7 day streak · 37 active days in the supplied snapshot. The energy field is illustrative.</sub></p>
+<p align="center"><sub>— day current streak · — active days in the last year</sub></p>
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 

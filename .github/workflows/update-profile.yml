@@ -1,0 +1,113 @@
+name: Update GitHub profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'profile/**'
+      - '!profile/github-data.json'
+      - '!profile/preview.html'
+      - '.github/workflows/update-profile.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'deno4908/deno4908'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install image dependency
+        run: python -m pip install Pillow==11.0.0
+
+      - name: Fetch current GitHub data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B profile/fetch_github.py
+
+      - name: Refresh avatar and build profile
+        run: python -B profile/build_profile.py --refresh-avatar
+
+      - name: Validate publishable profile
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          from datetime import datetime
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          from PIL import Image
+
+          avatar = Path('assets/profile/github-avatar.png')
+          assert avatar.is_file(), 'Downloaded GitHub avatar is missing.'
+          with Image.open(avatar) as image:
+              assert image.format == 'PNG', 'GitHub avatar must be a PNG.'
+              image.verify()
+
+          live = json.loads(Path('profile/github-data.json').read_text(encoding='utf-8'))
+          assert live['snapshot']['source'] == 'GitHub', 'Expected data fetched from GitHub.'
+          assert live['calendar']['days'], 'Contribution calendar is missing.'
+          assert live['updated_at'].endswith('Z'), 'Expected an explicit UTC update time.'
+          datetime.fromisoformat(live['updated_at'].replace('Z', '+00:00'))
+
+          hero_text = Path('assets/profile/hero.svg').read_text(encoding='utf-8')
+          assert 'avatar pending' not in hero_text.lower(), 'Hero contains an avatar placeholder.'
+          assert 'preview / avatar not loaded' not in hero_text.lower(), 'Hero is only a preview.'
+          hero = ET.fromstring(hero_text)
+          groups = list(hero.iter('{http://www.w3.org/2000/svg}g'))
+          assert any('identity-avatar' in node.get('class', '').split() for node in groups), 'Real ASCII avatar is missing.'
+          rows = [node for node in groups if 'identity-ascii-row' in node.get('class', '').split()]
+          assert len(rows) == 36, 'Expected 36 rows sampled from the GitHub avatar.'
+          assert any(''.join(row.itertext()).strip() for row in rows), 'ASCII avatar has no visible glyphs.'
+
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.sources = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == 'img':
+                      self.sources.append(dict(attrs).get('src', ''))
+
+          images = Images()
+          images.feed(Path('README.md').read_text(encoding='utf-8'))
+          avatar_url = live['profile']['avatar_url']
+          assert urlparse(avatar_url).hostname == 'avatars.githubusercontent.com', 'Expected GitHub avatar host.'
+          assert avatar_url in images.sources, 'README is missing the native GitHub avatar.'
+          assert './assets/profile/hero.svg' in images.sources, 'README is missing the local animated hero.'
+          print('Validated GitHub data, downloaded avatar, real ASCII portrait, and README images.')
+          PY
+
+      - name: Commit generated profile changes
+        shell: bash
+        run: |
+          git add -- README.md assets/profile/*.svg assets/profile/github-avatar.png profile/github-data.json profile/preview.html
+          if git diff --cached --quiet; then
+            echo 'Profile is already up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update GitHub profile'
+          git push origin HEAD:main

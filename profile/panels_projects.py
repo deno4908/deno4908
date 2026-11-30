@@ -45,7 +45,7 @@ def _constellation(projects):
         "Selected project constellation",
         "Four selected public repositories connected in an animated Aurora constellation: "
         + ", ".join(project["name"] for project in projects)
-        + ". Star counts reproduce the supplied profile snapshot.",
+        + ". Star counts are updated from public GitHub repository data.",
     )
 
 
@@ -75,5 +75,6 @@ def _timeline(projects):
 
 def build(data):
     """Return two standalone panels using only the supplied project data."""
-    projects = data["projects"][:4]
+    live = data.get("snapshot", {}).get("source") == "GitHub"
+    projects = [dict(project, stars=project["stars"] if live else "—") for project in data["projects"][:4]]
     return {"projects.svg": _constellation(projects), "timeline.svg": _timeline(projects)}

@@ -182,7 +182,7 @@ def highlights(data):
 
 def stack(data):
     body = heading("02 / TOOLBOX", "The tools behind the signal", "CHOSEN FOR THE WORK")
-    abbreviations = ["Jn", "Py", "TS", "JS", "#", "Pg", "</>", "S"]
+    abbreviations = {"Jupyter Notebook": "Jn", "Python": "Py", "TypeScript": "TS", "JavaScript": "JS", "CSS": "#", "PLpgSQL": "Pg", "HTML": "</>", "Solidity": "S", "C#": "C#", "C++": "C++", "C": "C", "Java": "Jv", "Shell": "$_"}
     colors = ["#ffb86b", CYAN, "#86b7ff", "#f7df82", PURPLE, "#91b9e9", "#ffae9d", GREEN]
     for i, name in enumerate(data["stack"]):
         col, row = i % 4, i // 4
@@ -190,13 +190,15 @@ def stack(data):
         color = colors[i]
         body += rect(x, y, 266, 98)
         body += rect(x + 16, y + 23, 50, 50, "#14243a", color, 13, 'stroke-opacity=".35"')
-        body += text(x + 41, y + 55, abbreviations[i], 22, color, 700, "middle", mono=True)
+        body += text(x + 41, y + 55, abbreviations.get(name, name[:2]), 22, color, 700, "middle", mono=True)
         body += text(x + 82, y + 48, name, 17 if len(name) < 14 else 15, WHITE, 600)
         body += text(x + 82, y + 70, "BUILD / LEARN / SHARE", 9, MUTED, mono=True)
     body += '<path d="M70 358H1130" stroke="url(#aurora)" class="flow" opacity=".65"/>'
-    body += text(600, 388, "A practical stack. An open mind. A useful result.", 15, MUTED, anchor="middle")
-    return svg(420, body, "Technology stack", 
-               "Jupyter Notebook, Python, TypeScript, JavaScript, CSS, PLpgSQL, HTML and Solidity.")
+    live = data.get("snapshot", {}).get("source") == "GitHub"
+    caption = "Observed primary languages in public repositories." if live else "Waiting for GitHub language data."
+    body += text(600, 388, caption, 15, MUTED, anchor="middle")
+    return svg(420, body, "Technology stack",
+               ("Public-repository primary languages: " if live else "Configured technologies pending refresh: ") + ", ".join(data["stack"]) + ".")
 
 
 def social(data):

@@ -5,10 +5,11 @@ Requires Python 3.12+ and Pillow 11.0.0.
 """
 
 import argparse
+from copy import deepcopy
 import json
 import re
 import xml.etree.ElementTree as ET
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -26,11 +27,31 @@ def image(name, alt):
     return f'<img src="./assets/profile/{name}.svg" width="100%" alt="{escape(alt, quote=True)}">'
 
 
+def merge_github(manual, live):
+    data = deepcopy(manual)
+    if live:
+        if live.get("snapshot", {}).get("source") != "GitHub":
+            raise ValueError("The generated cache must contain verified GitHub data.")
+        for key in ("snapshot", "projects", "stack", "calendar", "updated_at"):
+            if key in live:
+                data[key] = live[key]
+        avatar_url = live.get("profile", {}).get("avatar_url")
+        if avatar_url:
+            data["avatar"]["url"] = avatar_url
+    return data
+
+
 def readme(data):
     name = escape(data["name"])
     username = escape(data["username"])
     github = escape(data["github"], quote=True)
     counts = data["snapshot"]
+    is_live = counts.get("source") == "GitHub"
+    count = lambda key: escape(str(counts[key])) if is_live else "—"
+    updated = escape(data.get("updated_at", "").replace("T", " ").replace("Z", " UTC"))
+    data_note = f"GitHub data · last change {updated} · checked about every 5 minutes" if is_live else "Waiting for the first automatic GitHub refresh"
+    avatar_url = escape(data["avatar"]["url"], quote=True)
+    hero = image("hero", f"{data['name']} animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name") if data.get("_hero_ready", True) else f'<h1>{name}</h1>'
     focus = " · ".join(f'<code>{escape(item)}</code>' for item in data["focus"])
     stack = " · ".join(escape(item) for item in data["stack"])
     separator = '<p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>'
@@ -39,15 +60,17 @@ def readme(data):
         projects.append(f'''    <td width="25%" valign="top">
       <p><strong><a href="{escape(project['url'], quote=True)}">{escape(project['name'])}</a></strong></p>
       <p>{escape(project['description'])}</p>
-      <p><sub>{escape(project['language'])} · ⭐ {project['stars']}</sub></p>
+      <p><sub>{escape(project['language'])} · ⭐ {project['stars'] if is_live else '—'}</sub></p>
     </td>''')
     project_table = "\n".join(projects)
     return f'''<div align="center">
   <p><sub>AURORA PROFILE · {username.upper()} · BUILDING IN PUBLIC</sub></p>
-  {image("hero", f"{data['name']} animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name")}
+  <p><a href="{github}"><img src="{avatar_url}" width="112" height="112" alt="GitHub avatar of @{username}"></a></p>
+  {hero}
   <p><strong>{escape(data['role'])}</strong> · {escape(data['location'])}</p>
   <p>{escape(data['bio'])}</p>
   <p><a href="{github}">GitHub</a> · <a href="{github}?tab=repositories">Explore repositories</a></p>
+  <p><sub>{data_note} · <a href="{github}/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
 </div>
 
 {separator}
@@ -62,9 +85,9 @@ def readme(data):
       <p><sub>Thoughtful collaboration, ambitious products, and useful open source.</sub></p>
     </td>
     <td width="38%" valign="top">
-      <p><code>PROFILE SNAPSHOT</code></p>
-      <p><strong>{counts['repos']}</strong> repos<br><strong>{counts['stars']}</strong> stars<br><strong>{counts['contributions']}</strong> contributions<br><strong>{counts['followers']}</strong> followers</p>
-      <p><sub>Values from the supplied profile snapshot.</sub></p>
+      <p><code>GITHUB SIGNAL</code></p>
+      <p><strong>{count('repos')}</strong> repos<br><strong>{count('stars')}</strong> stars<br><strong>{count('contributions')}</strong> contributions<br><strong>{count('followers')}</strong> followers</p>
+      <p><sub>{data_note}</sub></p>
     </td>
   </tr>
 </table>
@@ -103,15 +126,15 @@ def readme(data):
 
 <h2>Momentum, made visible</h2>
 
-{image("stats", f"Profile snapshot: {counts['repos']} repositories, {counts['stars']} stars, {counts['contributions']} contributions and {counts['followers']} followers")}
+{image("stats", "GitHub repositories, stars, contributions and followers; automatically refreshed")}
 
 {separator}
 
 <h2>The trail behind the work</h2>
 
-{image("heatmap", "Illustrative activity energy field, not a calendar of actual daily contributions")}
+{image("heatmap", "GitHub contribution calendar from actual dated contributions")}
 
-<p align="center"><sub>{counts['current_streak']} day streak · {counts['active_days']} active days in the supplied snapshot. The energy field is illustrative.</sub></p>
+<p align="center"><sub>{count('current_streak')} day current streak · {count('active_days')} active days in the last year</sub></p>
 
 {separator}
 
@@ -126,7 +149,7 @@ def readme(data):
 '''
 
 
-def validate(panels, markdown):
+def validate(panels, markdown, avatar_url, publish=False):
     ns = "{http://www.w3.org/2000/svg}"
     for filename, content in panels.items():
         root = ET.fromstring(content)
@@ -141,22 +164,39 @@ def validate(panels, markdown):
                     assert value.startswith(("#", "data:image/png;base64,")), (filename, value)
         assert not re.search(r"url\(\s*['\"]?https?://", content), filename
     refs = re.findall(r'<img src="([^\"]+)"', markdown)
-    assert len(refs) == 8, refs
-    for ref in refs:
-        assert ref.startswith("./assets/profile/"), ref
-        assert (ROOT / ref).exists(), ref
+    assert len(refs) == 9, refs
+    remote = [unescape(ref) for ref in refs if not ref.startswith("./assets/profile/")]
+    assert remote == [avatar_url], remote
+    local = [ref for ref in refs if ref.startswith("./assets/profile/")]
+    assert len(local) == 8, local
+    for ref in local:
+        assert Path(ref).name in panels, ref
     assert "<script" not in markdown
+    if publish:
+        hero_content = panels["hero.svg"]
+        assert "identity-avatar" in hero_content
+        assert hero_content.count('class="identity-ascii-row"') == 36
+        assert not any(marker in hero_content.lower() for marker in ("avatar pending", "avatar not loaded")), "A preview placeholder cannot be published."
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-avatar", action="store_true", help="Download the selected public GitHub avatar before rendering.")
-    parser.add_argument("--preview-without-avatar", action="store_true", help="Layout preview only; shows a labeled placeholder and does not create a publishable ZIP.")
+    parser.add_argument("--refresh-github", action="store_true", help="Refresh account, repositories and contribution data from GitHub.")
+    parser.add_argument("--preview-without-avatar", action="store_true", help="Isolated layout preview only; never overwrites publishable README or assets.")
     args = parser.parse_args()
-    data = json.loads((SOURCE / "content.json").read_text(encoding="utf-8"))
+    manual = json.loads((SOURCE / "content.json").read_text(encoding="utf-8"))
+    cache_path = SOURCE / "github-data.json"
+    if args.refresh_github:
+        from fetch_github import refresh
+        live = refresh(ROOT, manual)
+    else:
+        live = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else None
+    if not live and not args.preview_without_avatar:
+        raise SystemExit("GitHub data is missing. Run the Update GitHub profile workflow or python -B profile/fetch_github.py first.")
+    data = merge_github(manual, live)
     if args.preview_without_avatar:
         avatar = None
-        (ROOT / "deno4908-profile.zip").unlink(missing_ok=True)
     else:
         try:
             avatar = load_avatar(ROOT, data["avatar"], refresh=args.refresh_avatar)
@@ -165,13 +205,16 @@ def main():
     panels = identity_panels(data, avatar)
     panels.update(project_panels(data))
     panels.update(activity_panels(data))
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    for filename, content in panels.items():
-        (ASSETS / filename).write_text(content, encoding="utf-8")
     markdown = readme(data)
-    validate(panels, markdown)
-    (ROOT / "README.md").write_text(markdown, encoding="utf-8")
-    preview_body = markdown.replace('./assets/profile/', '../assets/profile/')
+    validate(panels, markdown, data["avatar"]["url"], publish=avatar is not None)
+    output_assets = SOURCE / ".preview-assets" if args.preview_without_avatar else ASSETS
+    output_assets.mkdir(parents=True, exist_ok=True)
+    for filename, content in panels.items():
+        (output_assets / filename).write_text(content, encoding="utf-8")
+    if not args.preview_without_avatar:
+        (ROOT / "README.md").write_text(markdown, encoding="utf-8")
+    preview_path = './.preview-assets/' if args.preview_without_avatar else '../assets/profile/'
+    preview_body = markdown.replace('./assets/profile/', preview_path)
     preview = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(data['name'])} — README preview</title>
@@ -189,17 +232,17 @@ code{{font:13px Consolas,monospace;background:#182232;padding:3px 6px;border-rad
     if avatar is not None:
         package_files = [ROOT / "README.md", *sorted(ASSETS.glob("*.svg")), avatar]
         package_files += sorted(SOURCE.glob("*.py"))
-        package_files += [SOURCE / "content.json", SOURCE / "README.md", SOURCE / "preview.html"]
-        package_files += [path for path in [ROOT / "Publish-Profile.ps1", ROOT / ".gitignore"] if path.exists()]
+        package_files += [SOURCE / "content.json", SOURCE / "github-data.json", SOURCE / "README.md", SOURCE / "preview.html"]
+        package_files += sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+        package_files += [path for path in [ROOT / ".gitignore"] if path.exists()]
         with ZipFile(ROOT / "deno4908-profile.zip", "w", ZIP_DEFLATED) as package:
             for path in package_files:
                 package.write(path, path.relative_to(ROOT).as_posix())
-    print("Exported README.md, 8 self-contained SVG panels, and profile/preview.html.")
-    print("Validated SVG structure, accessible labels, local image paths, and absence of remote image dependencies.")
+    print("Validated 8 self-contained SVG panels and the native GitHub avatar image.")
     if avatar is not None:
         print("Packaged deno4908-profile.zip with the publishable files and editable source.")
     else:
-        print("PREVIEW ONLY: avatar is pending; no publishable ZIP was created.")
+        print("PREVIEW ONLY: wrote profile/preview.html and isolated .preview-assets; publishable README, assets and ZIP were preserved.")
 
 
 if __name__ == "__main__":

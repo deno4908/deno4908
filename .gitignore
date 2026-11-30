@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
 profile/.browser-*/
+profile/.preview-assets/
 profile/preview.png
 deno4908-profile.zip
