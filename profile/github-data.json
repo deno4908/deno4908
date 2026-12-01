@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "username": "deno4908",
-  "updated_at": "2026-11-30T18:09:09Z",
+  "updated_at": "2026-12-01T07:54:04Z",
   "profile": {
     "name": "Nguyễn Văn Vinh",
     "bio": null,
@@ -13,11 +13,11 @@
     "source": "GitHub",
     "repos": 14,
     "stars": 28,
-    "contributions": 245,
+    "contributions": 251,
     "followers": 20,
-    "current_streak": 7,
-    "active_days": 37,
-    "updated_at": "2026-11-30T18:09:09Z"
+    "current_streak": 8,
+    "active_days": 38,
+    "updated_at": "2026-12-01T07:54:04Z"
   },
   "projects": [
     {
@@ -1529,12 +1529,16 @@
       {
         "date": "2026-11-30",
         "count": 10
+      },
+      {
+        "date": "2026-12-01",
+        "count": 6
       }
     ],
-    "total": 245,
+    "total": 251,
     "source": "GitHub GraphQL",
     "from": "2025-11-30",
-    "through": "2026-11-30"
+    "through": "2026-12-01"
   },
   "sources": {
     "profile": "https://api.github.com/users/deno4908",
