@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "username": "deno4908",
-  "updated_at": "2026-12-01T07:54:04Z",
+  "updated_at": "2026-12-02T05:27:37Z",
   "profile": {
     "name": "Nguyễn Văn Vinh",
     "bio": null,
@@ -12,12 +12,12 @@
   "snapshot": {
     "source": "GitHub",
     "repos": 14,
-    "stars": 28,
+    "stars": 35,
     "contributions": 251,
     "followers": 20,
     "current_streak": 8,
     "active_days": 38,
-    "updated_at": "2026-12-01T07:54:04Z"
+    "updated_at": "2026-12-02T05:27:37Z"
   },
   "projects": [
     {
@@ -31,14 +31,14 @@
       "name": "GOLIKE_TOOL",
       "description": "TOOL AUTO GOLIKE BY DENO",
       "language": "Python",
-      "stars": 12,
+      "stars": 13,
       "url": "https://github.com/deno4908/GOLIKE_TOOL"
     },
     {
       "name": "Mediafire_TOOL",
       "description": "TOOL Reg ACC mediafire và thêm mã mời",
       "language": "Python",
-      "stars": 5,
+      "stars": 6,
       "url": "https://github.com/deno4908/Mediafire_TOOL"
     },
     {
@@ -1533,12 +1533,16 @@
       {
         "date": "2026-12-01",
         "count": 6
+      },
+      {
+        "date": "2026-12-02",
+        "count": 0
       }
     ],
     "total": 251,
     "source": "GitHub GraphQL",
     "from": "2025-11-30",
-    "through": "2026-12-01"
+    "through": "2026-12-02"
   },
   "sources": {
     "profile": "https://api.github.com/users/deno4908",
