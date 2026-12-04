@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="392" viewBox="0 0 1200 392" role="img" aria-labelledby="title desc">
 <title id="title">Nguyễn Văn Vinh · Terminal Identity &amp; Signal</title>
-<desc id="desc">Animated macOS terminal window for @deno4908: Building Python automation, AI CLIs &amp; full-stack TS/Web3. Focus: Jupyter Notebook, Python, TypeScript. GitHub signal: 14 repos, 35 stars, 251 contributions, 20 followers. GitHub data · last change 2026-12-03 05:30:44 UTC · checked ~5m.</desc>
+<desc id="desc">Animated macOS terminal window for @deno4908: Building Python automation, AI CLIs &amp; full-stack TS/Web3. Focus: Jupyter Notebook, Python, TypeScript. GitHub signal: 14 repos, 35 stars, 251 contributions, 20 followers. GitHub data · last change 2026-12-04 06:18:08 UTC · checked ~5m.</desc>
 <defs>
   <clipPath id="term-frame"><rect x="1" y="1" width="1198" height="390" rx="14"/></clipPath>
   <clipPath id="term-cmd1"><rect x="224" y="66" width="305" height="32" class="term-type-1"/></clipPath>
@@ -79,7 +79,7 @@
   <g class="term-out term-idle">
     <text x="34" y="360" font-size="16.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" xml:space="preserve"><tspan fill="#3fb950" font-weight="700">deno4908@github</tspan><tspan fill="#8b949e">:</tspan><tspan fill="#58a6ff">~</tspan><tspan fill="#e6edf3">$ </tspan></text>
     <rect x="224" y="344" width="9" height="19" rx="1.5" fill="#3fb950" class="term-blink"/>
-    <text x="1166" y="360" fill="#6e7d96" font-size="12" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">GitHub data · last change 2026-12-03 05:30:44 UTC · checked ~5m</text>
+    <text x="1166" y="360" fill="#6e7d96" font-size="12" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace">GitHub data · last change 2026-12-04 06:18:08 UTC · checked ~5m</text>
   </g>
 </g>
 <rect x="1" y="1" width="1198" height="390" rx="14" fill="none" stroke="#2a3038" stroke-width="1.2"/>
