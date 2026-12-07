@@ -1,10 +1,11 @@
 <div align="center">
   <p><sub>GITHUB PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
+  <p><a href="https://github.com/deno4908"><img src="https://avatars.githubusercontent.com/u/154745352?v=4" width="112" height="112" alt="GitHub avatar of @deno4908"></a></p>
   <img src="./assets/profile/hero.svg" width="100%" alt="Nguyễn Văn Vinh animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name">
   <p><strong>Full-stack, Python automation &amp; CLI/Web3</strong> · Vietnam · the public internet</p>
   <p>Building Python automation, AI CLIs &amp; full-stack TS/Web3.</p>
   <p><a href="https://github.com/deno4908">GitHub</a> · <a href="https://github.com/deno4908?tab=repositories">Explore repositories</a></p>
-  <p><sub>GitHub data · last change 2026-12-06 02:12:49 UTC · checked about every 5 minutes · <a href="https://github.com/deno4908/deno4908/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
+  <p><sub>GitHub data · last change 2026-12-07 00:49:48 UTC · checked about every 5 minutes · <a href="https://github.com/deno4908/deno4908/actions/workflows/update-profile.yml">Refresh status</a></sub></p>
 </div>
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
@@ -74,7 +75,7 @@
 
 <img src="./assets/profile/heatmap.svg" width="100%" alt="GitHub contribution calendar from actual dated contributions">
 
-<p align="center"><sub>0 day current streak · 38 active days in the last year</sub></p>
+<p align="center"><sub>1 day current streak · 39 active days in the last year</sub></p>
 
 <p align="center"><sub>✦ ───────────────────────────── ✦</sub></p>
 
