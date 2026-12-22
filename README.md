@@ -1,6 +1,5 @@
 <div align="center">
   <p><sub>GITHUB PROFILE · DENO4908 · BUILDING IN PUBLIC</sub></p>
-  <p><a href="https://github.com/deno4908"><img src="https://avatars.githubusercontent.com/u/154745352?v=4" width="112" height="112" alt="GitHub avatar of @deno4908"></a></p>
   <img src="./assets/profile/hero.svg" width="100%" alt="Nguyễn Văn Vinh animated Living Identity: loading sequence, GitHub avatar in ASCII and dimensional ASCII name">
   <p><strong>Full-stack, Python automation &amp; CLI/Web3</strong> · Vietnam · the public internet</p>
   <p>Building Python automation, AI CLIs &amp; full-stack TS/Web3.</p>
